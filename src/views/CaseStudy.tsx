@@ -166,7 +166,7 @@ function PostDeck({ posts, name }: { posts: string[]; name: string }) {
                 style={{ transform: `translate(calc(-${open} * (var(--w) + 24px) - var(--w) / 2), -50%)` }}>
                 {posts.map((src, n) => (
                   <button key={src} type="button" onClick={() => setOpen(n)} style={{ width: "var(--w)" }}
-                    className={`shrink-0 overflow-hidden rounded-2xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${n === open ? "scale-100 opacity-100" : "scale-[0.82] opacity-35 hover:opacity-60"}`}>
+                    className={`shrink-0 overflow-hidden rounded-2xl transition-[transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${n === open ? "scale-100 brightness-100" : "scale-[0.82] brightness-[0.45] hover:brightness-75"}`}>
                     <Image src={src} alt={`${name}: příspěvek ${n + 1}`} width={1080} height={1350} sizes="400px" className="w-full h-auto" />
                   </button>
                 ))}
@@ -695,7 +695,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <Eyebrow accent>{t.print.title}</Eyebrow>
           </Reveal>
           {/* Vizualizace v reálu: fotky vedle sebe, kliknutím se zvětší */}
-          <h3 className="mt-4 font-display text-xl font-bold">{locale === "en" ? "Vehicle wrap" : "Polep auta"} <span className="ml-1 font-sans text-sm font-normal text-muted">{locale === "en" ? "mockup (visualisation)" : "mockup (vizualizace)"}</span></h3>
+          <h3 className="mt-4 font-display text-xl font-bold">{locale === "en" ? "Vehicle wrap" : "Polep auta"} <span className="ml-1 font-sans text-sm font-normal text-muted">{locale === "en" ? "visualisation (mockup)" : "vizualizace (mockup)"}</span></h3>
           {cs.images.photos && (<>
             <div className="mt-4 grid sm:grid-cols-3 gap-4">
               {cs.images.photos.map((ph, k) => (
