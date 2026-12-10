@@ -28,6 +28,8 @@ export interface CaseStudy {
   };
   /** Napodobený profil na sítích (i když účet ještě neexistuje) */
   socialProfile?: { handle: string; bio: string[]; category: string; highlights?: { label: string; image: string }[] };
+  /** Značka jako SVG (viewBox 0 0 64 64, barvy přes --m1 symbol a --m3 akcent) pro varianty loga */
+  logoMark?: { svg: string; tagline: string };
   /** Simulace vyhledávání (Google / Seznam): výsledek s podstránkami a karta firmy. Bez recenzí. */
   search?: {
     query: string; domain: string; title: string; description: string;
@@ -67,7 +69,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "ukázka",
     name: "Průtok",
     demoUrl: "/ukazky/prutok",
-    services: ["weby-a-e-shopy", "design-a-branding", "socialni-site"],
+    services: ["design-a-branding", "weby-a-e-shopy", "socialni-site"],
     colors: [
       { name: "Tmavá", hex: "#0B1F1E", dark: true },
       { name: "Tyrkysová", hex: "#0F766E", dark: true },
@@ -75,6 +77,10 @@ export const caseStudies: CaseStudy[] = [
       { name: "Světlá", hex: "#F8FAFC" },
     ],
     fonts: ["Outfit", "Inter"],
+    logoMark: {
+      svg: `<path d="M20 22a10 10 0 1 0 0 20c10 0 14-20 24-20a10 10 0 1 1 0 20c-10 0-14-20-24-20Z" fill="none" stroke="var(--m1)" stroke-width="6.5"/><circle cx="44" cy="22" r="5" fill="var(--m3)"/>`,
+      tagline: "Čištění odpadů",
+    },
     search: {
       query: "čištění odpadů brno",
       domain: "prutok-odpady.cz",
@@ -147,8 +153,8 @@ export const caseStudies: CaseStudy[] = [
         solution: {
           title: "Co jsme udělali",
           items: [
-            { slug: "weby-a-e-shopy", why: "Prezentace na internetu je dnes základ a web je její středobod.", text: "Funguje jako digitální vizitka: na jednom místě se člověk dozví, co Pavel dělá, kde působí, kolik to stojí a jak ho zastihnout. Soustředili jsme se na přehlednost, důvěryhodnost a jasná tlačítka akce: telefon je vždy na jedno klepnutí, místo vymyšlených hvězdiček konkrétní garance a web je rychlý i na mobilu." },
             { slug: "design-a-branding", why: "Značka dělá z řemeslníka firmu, kterou si lidé zapamatují a poznají.", text: "Pavel jezdí po Brně dodávkou celý den, proto polep: reklama v reálném světě, kterou vidí každý kolem a která nic dalšího nestojí. Soustředili jsme se na zapamatovatelné logo, čitelnost z dálky a jednotné barvy a písma na autě, webu i sítích." },
+            { slug: "weby-a-e-shopy", why: "Prezentace na internetu je dnes základ a web je její středobod.", text: "Funguje jako digitální vizitka: na jednom místě se člověk dozví, co Pavel dělá, kde působí, kolik to stojí a jak ho zastihnout. Soustředili jsme se na přehlednost, důvěryhodnost a jasná tlačítka akce: telefon je vždy na jedno klepnutí, místo vymyšlených hvězdiček konkrétní garance a web je rychlý i na mobilu." },
             { slug: "socialni-site", why: "Na sítích lidé nejlépe uvidí, jak práce probíhá, a poznají člověka, kterému pouští domů někoho cizího. Krátká videa a fotky z práce budují důvěru víc než jakýkoli text.", text: "Soustředili jsme se na tvář firmy a skutečnou práci: profil, stories a 12 příspěvků v jednotném vizuálu, aby profil působil živě od prvního dne." },
           ],
         },
@@ -198,8 +204,8 @@ export const caseStudies: CaseStudy[] = [
         solution: {
           title: "What we did",
           items: [
-            { slug: "weby-a-e-shopy", why: "Being present online is the basis today, and the website is at its centre.", text: "It works as a digital business card: in one place people learn what Pavel does, where he works, what it costs and how to reach him. We focused on clarity, trust and clear calls to action: the phone is always one tap away, concrete guarantees replace made-up star ratings, and the site is fast on mobile." },
             { slug: "design-a-branding", why: "A brand turns a tradesman into a business people remember and recognise.", text: "Pavel drives around Brno in his van all day, so a wrap is advertising in the real world that everyone sees and that costs nothing extra. We focused on a memorable logo, readability from afar and consistent colours and fonts across the van, website and social media." },
+            { slug: "weby-a-e-shopy", why: "Being present online is the basis today, and the website is at its centre.", text: "It works as a digital business card: in one place people learn what Pavel does, where he works, what it costs and how to reach him. We focused on clarity, trust and clear calls to action: the phone is always one tap away, concrete guarantees replace made-up star ratings, and the site is fast on mobile." },
             { slug: "socialni-site", why: "Social media is where people best see how the work is done and get to know the person they let into their home. Short videos and photos from the job build more trust than any text.", text: "We focused on the face of the business and real work: a profile, stories and 12 posts with consistent visuals, so it feels alive from day one." },
           ],
         },

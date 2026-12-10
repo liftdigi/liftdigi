@@ -3,8 +3,9 @@ import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from "re
 import { marked } from "marked";
 import {
   BarChart3, Search, Share2, Megaphone, Globe, Handshake, Upload, Plus, ArrowLeft, Pencil, Loader2,
-  ListChecks, Lightbulb, BadgeCheck, FlaskConical, Lock, Trash2, GraduationCap,
+  ListChecks, Lightbulb, BadgeCheck, FlaskConical, Lock, Trash2, GraduationCap, Palette, Shapes, ArrowRight,
 } from "lucide-react";
+import { LogoInspiration } from "./LogoInspiration";
 import { supabase } from "../lib/supabase";
 import { useCollection, createRow, updateRow, deleteRow, formatDate, type Row } from "./data";
 
@@ -17,6 +18,7 @@ export const CATEGORIES = [
   { id: "socialni-site", title: "Sociální sítě", icon: Share2, text: "Facebook, Instagram, LinkedIn: založení, obsah, rytmus." },
   { id: "reklama", title: "Reklama", icon: Megaphone, text: "Meta a Google reklamy, rozpočty, měření výsledků." },
   { id: "web", title: "Web, doména a e-mail", icon: Globe, text: "DNS, firemní e-mail, právní náležitosti webu." },
+  { id: "design", title: "Design a značka", icon: Palette, text: "Loga, barvy, písma a trendy. Inspirace, ze které čerpáme." },
   { id: "obchod", title: "Klienti a předání", icon: Handshake, text: "Přístupy, vlastnictví účtů, předávací checklisty." },
 ] as const;
 const catOf = (id: string) => CATEGORIES.find((c) => c.id === id);
@@ -148,6 +150,14 @@ function AcademyHome({ data }: { data: ReturnType<typeof useGuides> }) {
           );
         })}
       </div>
+
+      {(!cat || cat === "design") && !q && (
+        <Link to="/admin/akademie/inspirace-loga" className="mt-6 flex items-center gap-4 rounded-2xl bg-white border border-ink/10 p-5 hover:border-ink/30 transition-colors">
+          <span className="grid place-items-center w-11 h-11 rounded-xl bg-ember/10 text-ember"><Shapes className="w-5 h-5" /></span>
+          <span className="flex-1"><span className="block font-display font-bold text-[17px]">Inspirace: loga</span><span className="block text-sm text-muted">Přes 50 log moderních značek podle typu. Na co se dívat, když navrhujeme logo.</span></span>
+          <ArrowRight className="w-5 h-5 text-muted" />
+        </Link>
+      )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-xl font-bold">{cat ? catOf(cat)?.title : q ? "Výsledky hledání" : "Všechny články"} <span className="text-muted font-normal">({filtered.length})</span></h2>
@@ -317,6 +327,7 @@ export function Academy() {
     <Routes>
       <Route index element={<AcademyHome data={data} />} />
       <Route path="novy" element={<Editor data={data} />} />
+      <Route path="inspirace-loga" element={<LogoInspiration />} />
       <Route path=":slug" element={<Article data={data} />} />
       <Route path=":slug/upravit" element={<Editor data={data} />} />
     </Routes>

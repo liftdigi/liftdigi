@@ -373,6 +373,52 @@ function Measuring() {
   );
 }
 
+
+/** Varianty loga: barevné, na tmavé, jednobarevné černé a bílé, na akcentu, samotná ikona. */
+function LogoVariants({ cs }: { cs: CaseStudy }) {
+  const { locale } = useI18n();
+  const m = cs.logoMark!;
+  const deep = cs.colors[0]?.hex ?? "#000", brand = cs.colors[1]?.hex ?? "#000", accent = cs.colors[2]?.hex ?? "#fc0", light = cs.colors[3]?.hex ?? "#fff";
+  const en = locale === "en";
+  const font = FONT_FAMILY[cs.fonts[0]]?.family;
+  const Mark = ({ m1, m3, cls = "w-12 h-12" }: { m1: string; m3: string; cls?: string }) =>
+    <svg viewBox="0 0 64 64" className={cls} style={{ ["--m1" as any]: m1, ["--m3" as any]: m3 }} aria-hidden dangerouslySetInnerHTML={{ __html: m.svg }} />;
+  const Lock = ({ m1, m3, text, tag }: { m1: string; m3: string; text: string; tag: string }) => (
+    <span className="flex items-center gap-2.5">
+      <Mark m1={m1} m3={m3} />
+      <span className="leading-none" style={{ fontFamily: font }}>
+        <span className="block text-[26px] font-extrabold tracking-tight" style={{ color: text }}>{cs.name}</span>
+        <span className="block mt-1 text-[9px] font-bold uppercase tracking-[0.2em]" style={{ color: tag }}>{m.tagline}</span>
+      </span>
+    </span>
+  );
+  const ink = "#0B0B0C";
+  const items: { bg: string; label: string; ring?: boolean; node: React.ReactNode }[] = [
+    { bg: "#ffffff", ring: true, label: en ? "Full colour" : "Plnobarevné", node: <Lock m1={brand} m3={accent} text={deep} tag={brand} /> },
+    { bg: deep, label: en ? "Reversed" : "Inverzní", node: <Lock m1="#ffffff" m3={accent} text="#ffffff" tag={accent} /> },
+    { bg: "#ffffff", ring: true, label: en ? "Black · mono" : "Černé · monochrom", node: <Lock m1={ink} m3={ink} text={ink} tag={ink} /> },
+    { bg: brand, label: en ? "White · mono" : "Bílé · negativ", node: <Lock m1="#ffffff" m3="#ffffff" text="#ffffff" tag="#ffffff" /> },
+    { bg: accent, label: en ? "On yellow · mono" : "Na žluté · monochrom", node: <Lock m1={deep} m3={deep} text={deep} tag={deep} /> },
+    { bg: light, ring: true, label: en ? "Icon · colour and mono" : "Ikona · barevná a monochrom", node: (
+      <span className="flex items-end gap-3">
+        <span className="grid place-items-center w-16 h-16 rounded-2xl" style={{ background: brand }}><Mark m1="#ffffff" m3={accent} cls="w-11 h-11" /></span>
+        <span className="grid place-items-center w-16 h-16 rounded-2xl" style={{ background: ink }}><Mark m1="#ffffff" m3="#ffffff" cls="w-11 h-11" /></span>
+        <span className="grid place-items-center w-16 h-16 rounded-2xl bg-white ring-1 ring-ink/10"><Mark m1={ink} m3={ink} cls="w-11 h-11" /></span>
+      </span>
+    ) },
+  ];
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {items.map((it) => (
+        <div key={it.label} className={`relative rounded-2xl h-32 grid place-items-center ${it.ring ? "ring-1 ring-ink/10" : ""}`} style={{ background: it.bg }}>
+          {it.node}
+          <span className="absolute left-3 bottom-2 text-[10px] font-semibold uppercase tracking-wider" style={{ color: it.bg === "#ffffff" || it.bg === light || it.bg === accent ? "rgba(0,0,0,.4)" : "rgba(255,255,255,.5)" }}>{it.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Služby, které klient dostal: názvy a tlačítka (stejné u všech projektů). */
 const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string] }> = {
   "weby-a-e-shopy": { cs: ["Webová stránka", "Chci webovou stránku"], en: ["Website", "I want a website"] },
@@ -510,55 +556,6 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         </Container>
       </section>
 
-      {/* Služba: web (náhled na zařízeních) */}
-      <section className="pb-20 sm:pb-28">
-        <Container>
-          {head("weby-a-e-shopy")}
-          <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] px-5 py-14 sm:p-14 lg:p-20" style={{ background: deep }}>
-          <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
-          <div className="relative">
-          <Reveal className="text-center text-white">
-            <p className="t-h3 font-medium">{locale === "en" ? "Try the website on every device" : "Vyzkoušejte si web na všech zařízeních"}</p>
-          </Reveal>
-          <div className="mt-8">
-            {cs.images.devices ? (<>
-              <DevicePreview devices={cs.images.devices} name={cs.name} light />
-              <div className="mt-10 flex justify-center">
-                <a href={cs.demoUrl} target="_blank" rel="noopener" className="group flex items-center gap-2 rounded-full bg-white/10 p-1.5 pl-5 ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/15">
-                  <Globe className="w-4 h-4 text-white/60" />
-                  <span className="text-sm text-white/80 pr-2">{locale === "en" ? "The website runs live, try it yourself" : "Web běží naživo, vyzkoušejte si ho"}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-ink px-4 py-2 text-sm font-semibold">
-                    {t.ctaDemo} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:rotate-45" />
-                  </span>
-                </a>
-              </div>
-            </>) : (
-          <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-8 max-w-4xl mx-auto">
-              {cs.images.phones.map((src, i) => (
-                <Reveal key={src} delay={i * 0.08} className={i === 1 ? "sm:translate-y-10" : i === 2 ? "hidden sm:block" : ""}>
-                  <Phone src={src} alt={`${cs.name}: web na mobilu ${i + 1}`} />
-                </Reveal>
-              ))}
-            </div>
-            )}
-          </div>
-          {cs.search && (
-            <div className="mt-20 sm:mt-24 border-t border-white/10 pt-14 sm:pt-16">
-              <Reveal className="text-center text-white max-w-2xl mx-auto">
-                <p className="t-h3 font-medium">{locale === "en" ? "Found on Google and Seznam" : "K nalezení na Googlu i Seznamu"}</p>
-                <p className="mt-3 text-white/65">{locale === "en"
-                  ? "The website is built for search engines from the start (SEO): page titles, descriptions, speed and structured data. We also set up a Google Business Profile and a Firmy.cz listing, so people find the business on the map too."
-                  : "Web je od začátku stavěný pro vyhledávače (SEO): názvy stránek, popisy, rychlost a strukturovaná data. K tomu jsme založili firemní profil na Googlu a záznam na Firmy.cz, aby firmu lidé našli i na mapě."}</p>
-              </Reveal>
-              <div className="mt-10"><SearchPreview cs={cs} /></div>
-              <Measuring />
-            </div>
-          )}
-          </div>
-          </div>
-        </Container>
-      </section>
-
       {/* Služba: branding (logo a barvy, písma, doplňky) */}
       <section className="pt-4 pb-16 sm:pb-20">
         <Container>{head("design-a-branding")}</Container>
@@ -577,12 +574,14 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             </div>
           </Reveal>
           <Reveal delay={0.08} className="grid gap-4">
+            {cs.logoMark ? <LogoVariants cs={cs} /> : (<>
             <div className="rounded-3xl bg-white border border-ink/10 p-10 sm:p-14 grid place-items-center">
               <Image src={cs.images.logoLight ?? cs.images.logo} alt={`${cs.name}: logo`} width={556} height={256} className="w-3/4 h-auto" />
             </div>
             <div className="rounded-3xl p-10 sm:p-14 grid place-items-center" style={{ background: deep }}>
               <Image src={cs.images.logo} alt={`${cs.name}: logo na tmavém podkladu`} width={556} height={256} className="w-3/4 h-auto" />
             </div>
+            </>)}
           </Reveal>
         </Container>
         {cs.fonts.some((n) => FONT_FAMILY[n]) && (
@@ -633,6 +632,55 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
                 <p className="mt-2 text-sm text-muted">{pr.alt}</p>
               </Reveal>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Služba: web (náhled na zařízeních) */}
+      <section className="pb-20 sm:pb-28">
+        <Container>
+          {head("weby-a-e-shopy")}
+          <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] px-5 py-14 sm:p-14 lg:p-20" style={{ background: deep }}>
+          <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
+          <div className="relative">
+          <Reveal className="text-center text-white">
+            <p className="t-h3 font-medium">{locale === "en" ? "Try the website on every device" : "Vyzkoušejte si web na všech zařízeních"}</p>
+          </Reveal>
+          <div className="mt-8">
+            {cs.images.devices ? (<>
+              <DevicePreview devices={cs.images.devices} name={cs.name} light />
+              <div className="mt-10 flex justify-center">
+                <a href={cs.demoUrl} target="_blank" rel="noopener" className="group flex items-center gap-2 rounded-full bg-white/10 p-1.5 pl-5 ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/15">
+                  <Globe className="w-4 h-4 text-white/60" />
+                  <span className="text-sm text-white/80 pr-2">{locale === "en" ? "The website runs live, try it yourself" : "Web běží naživo, vyzkoušejte si ho"}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-ink px-4 py-2 text-sm font-semibold">
+                    {t.ctaDemo} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:rotate-45" />
+                  </span>
+                </a>
+              </div>
+            </>) : (
+          <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-8 max-w-4xl mx-auto">
+              {cs.images.phones.map((src, i) => (
+                <Reveal key={src} delay={i * 0.08} className={i === 1 ? "sm:translate-y-10" : i === 2 ? "hidden sm:block" : ""}>
+                  <Phone src={src} alt={`${cs.name}: web na mobilu ${i + 1}`} />
+                </Reveal>
+              ))}
+            </div>
+            )}
+          </div>
+          {cs.search && (
+            <div className="mt-20 sm:mt-24 border-t border-white/10 pt-14 sm:pt-16">
+              <Reveal className="text-center text-white max-w-2xl mx-auto">
+                <p className="t-h3 font-medium">{locale === "en" ? "Found on Google and Seznam" : "K nalezení na Googlu i Seznamu"}</p>
+                <p className="mt-3 text-white/65">{locale === "en"
+                  ? "The website is built for search engines from the start (SEO): page titles, descriptions, speed and structured data. We also set up a Google Business Profile and a Firmy.cz listing, so people find the business on the map too."
+                  : "Web je od začátku stavěný pro vyhledávače (SEO): názvy stránek, popisy, rychlost a strukturovaná data. K tomu jsme založili firemní profil na Googlu a záznam na Firmy.cz, aby firmu lidé našli i na mapě."}</p>
+              </Reveal>
+              <div className="mt-10"><SearchPreview cs={cs} /></div>
+              <Measuring />
+            </div>
+          )}
+          </div>
           </div>
         </Container>
       </section>
