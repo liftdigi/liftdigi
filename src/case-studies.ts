@@ -28,6 +28,12 @@ export interface CaseStudy {
   };
   /** Napodobený profil na sítích (i když účet ještě neexistuje) */
   socialProfile?: { handle: string; bio: string[]; category: string; highlights?: { label: string; image: string }[] };
+  /** Simulace vyhledávání (Google / Seznam): výsledek s podstránkami a karta firmy. Bez recenzí. */
+  search?: {
+    query: string; domain: string; title: string; description: string;
+    sitelinks: { title: string; text: string }[];
+    category: string; area: string; hours: string; phone: string; photos: string[];
+  };
   /** Animované stories (HTML stránky 540×960 ze šablony webu) – přehrávají se jako video */
   stories?: string[];
   text: Record<Locale, {
@@ -67,6 +73,20 @@ export const caseStudies: CaseStudy[] = [
       { name: "Světlá", hex: "#F8FAFC" },
     ],
     fonts: ["Outfit", "Inter"],
+    search: {
+      query: "čištění odpadů brno",
+      domain: "prutok-odpady.cz",
+      title: "Průtok – Čištění odpadů a kanalizací Brno | Nonstop 24/7",
+      description: "Ucpaný odpad nebo kanalizace? Vyčistíme je vysokotlakou technikou, nonstop v Brně a okolí. Cenu řekneme předem do telefonu.",
+      sitelinks: [
+        { title: "Služby", text: "Odpady, kanalizace, tlakové čištění" },
+        { title: "Než přijedeme", text: "Co udělat hned při ucpaném odpadu" },
+        { title: "Ceník", text: "Cena předem, bez příplatků" },
+        { title: "Kontakt", text: "Nonstop +420 123 456 789" },
+      ],
+      category: "Čištění odpadů", area: "Brno a okolí", hours: "Otevřeno nonstop", phone: "+420 123 456 789",
+      photos: [img("foto-dodavka.jpg"), img("foto-dodavka-zad.jpg"), img("foto-dodavka-2.jpg")],
+    },
     socialProfile: {
       handle: "prutok.odpady", bio: ["🚰 Pavel · čištění odpadů a kanalizací", "⏰ Nonstop 24/7 · Brno a okolí", "📞 Cena předem do telefonu"], category: "Instalatér",
       highlights: [

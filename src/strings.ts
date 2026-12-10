@@ -43,7 +43,7 @@ const cs = {
   services: {
     eyebrow: "Co děláme",
     title: ["Co všechno umíme ", "posunout"],
-    text: "Každé řešení stavíme na míru. Společně vybereme, co vám pomůže nejvíc: jednu službu, nebo všechno najednou.",
+    text: "Vše, co potřebujete, pod jednou střechou. Každé řešení stavíme na míru a společně vybereme, co vám pomůže nejvíc: jednu službu, nebo všechno najednou.",
     enquire: "Nezávazně poptat",
     everything: "Všechno, co děláme",
     srWhat: "Co pro vás uděláme",
@@ -170,7 +170,7 @@ const en: Strings = {
   services: {
     eyebrow: "What we do",
     title: ["Everything we can ", "lift"],
-    text: "Every solution is built to measure. Together we'll choose what helps you most: a single service or everything at once.",
+    text: "Everything you need, under one roof. Every solution is built to measure, and together we'll choose what helps you most: a single service or everything at once.",
     enquire: "Get a free quote",
     everything: "Everything we do",
     srWhat: "What we'll do for you",

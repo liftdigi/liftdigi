@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowDown, Globe, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowDown, Globe, Search, MapPin, Clock, Navigation, Inbox, Compass, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Reveal, Eyebrow, ButtonLink } from "../components/ui";
 import { useI18n } from "../lib/site";
@@ -261,6 +261,118 @@ function Zoom({ src, alt, w, h, dark, bg, children }: { src: string; alt: string
   );
 }
 
+
+/** Simulace výsledků hledání: přepínač Google / Seznam, výsledek s podstránkami a karta firmy (bez recenzí). */
+function SearchPreview({ cs }: { cs: CaseStudy }) {
+  const { locale } = useI18n();
+  const [eng, setEng] = useState<"google" | "seznam">("google");
+  const s = cs.search!;
+  const en = locale === "en";
+  const g = eng === "google";
+  const link = g ? "text-[#1a0dab]" : "text-[#0055bb]";
+  const L = en
+    ? { web: "Website", route: "Directions", call: "Call", area: "Service area", hours: "Hours", phone: "Phone", sim: "Simulation: how the business appears in search results. Without reviews, the business is new." }
+    : { web: "Web", route: "Trasa", call: "Zavolat", area: "Oblast", hours: "Otevírací doba", phone: "Telefon", sim: "Simulace: takhle se firma zobrazí ve výsledcích hledání. Bez recenzí, firma je nová." };
+  return (
+    <div>
+      <div className="flex justify-center">
+        <div className="inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+          {(["google", "seznam"] as const).map((k) => (
+            <button key={k} type="button" onClick={() => setEng(k)} className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${eng === k ? "bg-white text-ink" : "text-white/70 hover:text-white"}`}>{k === "google" ? "Google" : "Seznam"}</button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-8 rounded-[22px] bg-white text-[#202124] shadow-[0_30px_60px_-25px_rgba(0,0,0,.55)] overflow-hidden text-left">
+        {/* hlavička vyhledávače */}
+        <div className="flex items-center gap-4 border-b border-black/10 px-5 sm:px-7 py-4">
+          <span className={`hidden sm:block font-semibold text-xl tracking-tight ${g ? "text-[#4285f4]" : "text-[#cc0000]"}`}>{g ? "Google" : "Seznam"}</span>
+          <div className="flex-1 flex items-center gap-3 rounded-full border border-black/10 px-4 py-2.5 shadow-sm">
+            <Search className="w-4 h-4 text-black/40" /><span className="text-[15px]">{s.query}</span>
+          </div>
+        </div>
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-8 px-5 sm:px-7 py-6">
+          {/* výsledek */}
+          <div className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className="relative w-8 h-8 rounded-full bg-[#f1f3f4] overflow-hidden ring-1 ring-black/10">{cs.images.profile && <Image src={cs.images.profile} alt="" fill sizes="32px" className="object-cover" />}</span>
+              <div className="leading-tight"><div className="text-sm">{cs.name}</div><div className="text-xs text-black/55">https://{s.domain}</div></div>
+            </div>
+            <div className={`mt-2 text-xl leading-snug ${link} hover:underline cursor-default`}>{s.title}</div>
+            <p className="mt-1.5 text-sm leading-relaxed text-black/70">{s.description}</p>
+            <div className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3 border-l-2 border-black/5 pl-4">
+              {s.sitelinks.map((sl) => (
+                <div key={sl.title}><div className={`text-[15px] ${link}`}>{sl.title}</div><div className="text-xs text-black/55">{sl.text}</div></div>
+              ))}
+            </div>
+            {/* další výsledky jen naznačené */}
+            <div className="mt-8 space-y-6 opacity-50" aria-hidden>
+              {[0, 1].map((i) => (
+                <div key={i} className="space-y-2"><div className="h-3 w-40 rounded bg-black/10" /><div className="h-4 w-3/4 rounded bg-black/15" /><div className="h-3 w-full rounded bg-black/10" /><div className="h-3 w-2/3 rounded bg-black/10" /></div>
+              ))}
+            </div>
+          </div>
+          {/* karta firmy */}
+          <aside className="rounded-2xl border border-black/10 overflow-hidden self-start">
+            {g ? (
+              <div className="grid grid-cols-3 gap-0.5 h-28">
+                {s.photos.map((p) => <div key={p} className="relative"><Image src={p} alt="" fill sizes="120px" className="object-cover" /></div>)}
+              </div>
+            ) : (
+              <div className="relative h-28 bg-[#e8eee4] overflow-hidden">
+                <div className="absolute inset-0 opacity-60" style={{ backgroundImage: "linear-gradient(#fff 2px, transparent 2px), linear-gradient(90deg, #fff 2px, transparent 2px)", backgroundSize: "34px 34px", transform: "rotate(-12deg) scale(1.4)" }} />
+                <MapPin className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full w-8 h-8 text-[#cc0000] fill-[#cc0000]/20" />
+              </div>
+            )}
+            <div className="p-4">
+              {!g && <div className="text-[11px] font-semibold uppercase tracking-wider text-[#cc0000]">Firmy.cz</div>}
+              <div className="text-xl font-medium">{cs.name}</div>
+              <div className="text-sm text-black/60">{s.category} · {s.area}</div>
+              <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+                {[{ I: Globe, t: L.web }, { I: Navigation, t: L.route }, { I: PhoneIcon, t: L.call }].map(({ I, t }) => (
+                  <span key={t} className="flex flex-col items-center gap-1"><span className={`grid w-9 h-9 place-items-center rounded-full border border-black/15 ${g ? "text-[#1a73e8]" : "text-[#cc0000]"}`}><I className="w-4 h-4" /></span>{t}</span>
+                ))}
+              </div>
+              <dl className="mt-4 space-y-2 border-t border-black/10 pt-3 text-sm">
+                <div className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 text-black/45 shrink-0" /><span><span className="text-black/55">{L.area}:</span> {s.area}</span></div>
+                <div className="flex gap-2"><Clock className="w-4 h-4 mt-0.5 text-black/45 shrink-0" /><span><span className="text-black/55">{L.hours}:</span> <span className="text-[#188038]">{s.hours}</span></span></div>
+                <div className="flex gap-2"><PhoneIcon className="w-4 h-4 mt-0.5 text-black/45 shrink-0" /><span><span className="text-black/55">{L.phone}:</span> {s.phone}</span></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p className="mt-4 text-center text-xs text-white/55">{L.sim}</p>
+    </div>
+  );
+}
+
+/** Co měříme: jednoduše, aby klient věděl, jestli se web vyplácí. */
+function Measuring() {
+  const { locale } = useI18n();
+  const en = locale === "en";
+  const items = en
+    ? [{ I: PhoneIcon, t: "Calls from the website", d: "How many people tapped the phone number." }, { I: Inbox, t: "Enquiries", d: "How many sent the contact form." }, { I: Compass, t: "Where they came from", d: "Search, maps, social media or word of mouth." }]
+    : [{ I: PhoneIcon, t: "Kliky na telefon", d: "Kolik lidí z webu zavolalo." }, { I: Inbox, t: "Poptávky", d: "Kolik lidí poslalo formulář." }, { I: Compass, t: "Odkud přišli", d: "Z vyhledávání, z map, ze sociálních sítí, nebo na doporučení." }];
+  return (
+    <div className="mt-14 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 items-center text-white">
+      <div>
+        <div className="text-sm font-semibold text-white/60">{en ? "Measuring" : "Měření"}</div>
+        <p className="mt-2 t-h3 font-medium leading-snug">{en ? "Measuring what the website brings in." : "Měříme, co web přináší."}</p>
+        <p className="mt-3 text-white/65">{en ? "No complicated charts. Once a month an automatic e-mail with an overview. Measured only with visitor consent, in line with GDPR." : "Žádné složité grafy. Jednou měsíčně automaticky přijde e-mail s přehledem. Měříme jen se souhlasem návštěvníka, podle pravidel GDPR."}</p>
+      </div>
+      <div className="grid sm:grid-cols-3 gap-3">
+        {items.map(({ I, t, d }) => (
+          <div key={t} className="rounded-2xl bg-white/[0.07] ring-1 ring-white/10 p-5">
+            <I className="w-5 h-5 text-white/80" />
+            <div className="mt-4 font-semibold">{t}</div>
+            <div className="mt-1 text-sm text-white/60">{d}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Služby, které klient dostal: názvy a tlačítka (stejné u všech projektů). */
 const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string] }> = {
   "weby-a-e-shopy": { cs: ["Webová stránka", "Chci webovou stránku"], en: ["Website", "I want a website"] },
@@ -406,6 +518,18 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             </div>
             )}
           </div>
+          {cs.search && (
+            <div className="mt-20 sm:mt-24 border-t border-white/10 pt-14 sm:pt-16">
+              <Reveal className="text-center text-white max-w-2xl mx-auto">
+                <p className="t-h3 font-medium">{locale === "en" ? "Found on Google and Seznam" : "K nalezení na Googlu i Seznamu"}</p>
+                <p className="mt-3 text-white/65">{locale === "en"
+                  ? "The website is built for search engines from the start (SEO): page titles, descriptions, speed and structured data. We also set up a Google Business Profile and a Firmy.cz listing, so people find the business on the map too."
+                  : "Web je od začátku stavěný pro vyhledávače (SEO): názvy stránek, popisy, rychlost a strukturovaná data. K tomu jsme založili firemní profil na Googlu a záznam na Firmy.cz, aby firmu lidé našli i na mapě."}</p>
+              </Reveal>
+              <div className="mt-10"><SearchPreview cs={cs} /></div>
+              <Measuring />
+            </div>
+          )}
           </div>
           </div>
         </Container>
