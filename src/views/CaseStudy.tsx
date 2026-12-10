@@ -95,7 +95,6 @@ function DevicePreview({ devices, name, light }: { devices: { desktop: string; t
             </button>
           ))}
         </div>
-        <span className={`inline-flex items-center gap-1.5 text-xs ${light ? "text-white/55" : "text-muted"}`}><MoveVertical className="w-3.5 h-3.5" />{L.hint}</span>
       </div>
       <div className={`mt-8 mx-auto bg-[#151517] shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)] ring-1 ring-white/10 transition-[max-width,border-radius,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${frame}`}>
         {d === "desktop" && (
@@ -107,6 +106,9 @@ function DevicePreview({ devices, name, light }: { devices: { desktop: string; t
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={d} src={devices[d]} alt={`${name}: ${L[d]}`} loading="lazy" className="block w-full h-auto" />
         </div>
+      </div>
+      <div className="mt-4 flex justify-center">
+        <span className={`inline-flex items-center gap-1.5 text-xs ${light ? "text-white/55" : "text-muted"}`}><MoveVertical className="w-3.5 h-3.5" />{L.hint}</span>
       </div>
     </div>
   );
@@ -151,26 +153,26 @@ function PostDeck({ posts, name }: { posts: string[]; name: string }) {
         </button>
       </div>
       {open !== null && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex flex-col" onClick={close}>
+        <div role="dialog" aria-modal="true" className="modal-fade fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex flex-col" onClick={close}>
           <div className="flex items-center justify-between px-5 py-4 text-white/80 text-sm">
-            <span>{name} · {open + 1} / {posts.length}</span>
+            <span>{locale === "en" ? "Post" : "Příspěvek"} {open + 1} / {posts.length}</span>
             <button type="button" onClick={close} className="grid w-10 h-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label={locale === "en" ? "Close" : "Zavřít"}><X className="w-5 h-5" /></button>
           </div>
-          <div className="relative flex-1 flex items-center justify-center px-14 pb-6" onClick={(e) => e.stopPropagation()}>
-            <button type="button" onClick={() => setOpen((open - 1 + posts.length) % posts.length)} className="absolute left-3 grid w-11 h-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="←"><ChevronLeft className="w-5 h-5" /></button>
-            <div className="flex items-center gap-4 max-h-full">
-              {[open - 1, open, open + 1].map((k, idx) => {
-                const n = (k + posts.length) % posts.length;
-                const center = idx === 1;
-                return (
-                  <button key={`${k}`} type="button" onClick={() => setOpen(n)}
-                    className={`shrink-0 overflow-hidden rounded-2xl transition-all duration-300 ${center ? "w-[min(70vw,420px)] opacity-100" : "hidden md:block w-[min(22vw,240px)] opacity-40 hover:opacity-70"}`}>
-                    <Image src={posts[n]} alt={`${name}: příspěvek ${n + 1}`} width={1080} height={1350} sizes="420px" className="w-full h-auto" />
+          <div className="modal-pop relative flex-1 flex items-center justify-center px-14 pb-6" onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => setOpen((open - 1 + posts.length) % posts.length)} className="absolute left-3 z-10 grid w-11 h-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="←"><ChevronLeft className="w-5 h-5" /></button>
+            {/* pás všech příspěvků, který plynule odjede na vybraný; ostatní jsou menší a tlumené */}
+            <div className="absolute inset-0 overflow-hidden" style={{ ["--w" as any]: "min(64vw, 400px)" }}>
+              <div className="absolute left-1/2 top-1/2 flex items-center gap-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ transform: `translate(calc(-${open} * (var(--w) + 24px) - var(--w) / 2), -50%)` }}>
+                {posts.map((src, n) => (
+                  <button key={src} type="button" onClick={() => setOpen(n)} style={{ width: "var(--w)" }}
+                    className={`shrink-0 overflow-hidden rounded-2xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${n === open ? "scale-100 opacity-100" : "scale-[0.82] opacity-35 hover:opacity-60"}`}>
+                    <Image src={src} alt={`${name}: příspěvek ${n + 1}`} width={1080} height={1350} sizes="400px" className="w-full h-auto" />
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-            <button type="button" onClick={() => setOpen((open + 1) % posts.length)} className="absolute right-3 grid w-11 h-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="→"><ChevronRight className="w-5 h-5" /></button>
+            <button type="button" onClick={() => setOpen((open + 1) % posts.length)} className="absolute right-3 z-10 grid w-11 h-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="→"><ChevronRight className="w-5 h-5" /></button>
           </div>
           <div className="flex justify-center gap-2 pb-6" onClick={(e) => e.stopPropagation()}>
             {posts.map((src, i) => (
@@ -247,12 +249,16 @@ function Zoom({ src, alt, w, h, dark, bg, children }: { src: string; alt: string
         <span className="absolute right-3 top-3 grid w-9 h-9 place-items-center rounded-full bg-black/55 text-white opacity-0 group-hover:opacity-100 transition-opacity"><Maximize2 className="w-4 h-4" /></span>
       </button>
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10 cursor-zoom-out" onClick={() => setOpen(false)}>
+        <div role="dialog" aria-modal="true" aria-label={alt} className="modal-fade fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-10 cursor-zoom-out" onClick={() => setOpen(false)}>
           <button type="button" onClick={() => setOpen(false)} className="absolute right-4 top-4 grid w-10 h-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label={locale === "en" ? "Close" : "Zavřít"}><X className="w-5 h-5" /></button>
-          <figure className="max-w-6xl w-full">
-            <div className={`rounded-2xl overflow-hidden ${dark ? "p-8 sm:p-14" : ""}`} style={dark ? { background: bg } : undefined}>
-              <Image src={src} alt={alt} width={w} height={h} sizes="100vw" className="w-full h-auto max-h-[80vh] object-contain" />
-            </div>
+          <figure className="modal-pop max-w-6xl w-full">
+            {dark ? (
+              <div className="rounded-2xl overflow-hidden p-8 sm:p-14" style={{ background: bg }}>
+                <Image src={src} alt={alt} width={w} height={h} sizes="100vw" className="w-full h-auto max-h-[80vh] object-contain" />
+              </div>
+            ) : (
+              <Image src={src} alt={alt} width={w} height={h} sizes="100vw" className="mx-auto block h-auto max-h-[80vh] w-full object-contain rounded-2xl" style={{ maxWidth: `min(100%, calc(80vh * ${w} / ${h}))` }} />
+            )}
             <figcaption className="mt-3 text-center text-sm text-white/70">{alt}</figcaption>
           </figure>
         </div>
@@ -276,13 +282,16 @@ function SearchPreview({ cs }: { cs: CaseStudy }) {
   return (
     <div>
       <div className="flex justify-center">
-        <div className="inline-flex rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+        <div className="relative grid grid-cols-2 rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+          {/* bílé „tlačítko“ se posune pod vybranou volbu */}
+          <span aria-hidden className={`absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow transition-transform duration-300 ease-out ${eng === "seznam" ? "translate-x-full" : ""}`} />
           {(["google", "seznam"] as const).map((k) => (
-            <button key={k} type="button" onClick={() => setEng(k)} className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${eng === k ? "bg-white text-ink" : "text-white/70 hover:text-white"}`}>{k === "google" ? "Google" : "Seznam"}</button>
+            <button key={k} type="button" onClick={() => setEng(k)} className={`relative z-10 w-28 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${eng === k ? "text-ink" : "text-white/70 hover:text-white"}`}>{k === "google" ? "Google" : "Seznam"}</button>
           ))}
         </div>
       </div>
-      <div className="mt-8 rounded-[22px] bg-white text-[#202124] shadow-[0_30px_60px_-25px_rgba(0,0,0,.55)] overflow-hidden text-left">
+      <p className="mt-8 pl-5 text-xs text-white/60">{en ? "visualisation" : "vizualizace"}</p>
+      <div className="mt-2 rounded-[22px] bg-white text-[#202124] shadow-[0_30px_60px_-25px_rgba(0,0,0,.55)] overflow-hidden text-left">
         {/* hlavička vyhledávače */}
         <div className="flex items-center gap-4 border-b border-black/10 px-5 sm:px-7 py-4">
           <span className={`hidden sm:block font-semibold text-xl tracking-tight ${g ? "text-[#4285f4]" : "text-[#cc0000]"}`}>{g ? "Google" : "Seznam"}</span>
@@ -341,7 +350,6 @@ function SearchPreview({ cs }: { cs: CaseStudy }) {
           </aside>
         </div>
       </div>
-      <p className="mt-4 text-center text-xs text-white/55">{L.sim}</p>
     </div>
   );
 }
@@ -358,7 +366,7 @@ function Measuring() {
       <div>
         <div className="text-sm font-semibold text-white/60">{en ? "Measuring" : "Měření"}</div>
         <p className="mt-2 t-h3 font-medium leading-snug">{en ? "Measuring what the website brings in." : "Měříme, co web přináší."}</p>
-        <p className="mt-3 text-white/65">{en ? "No complicated charts. Once a month an automatic e-mail with an overview. Measured only with visitor consent, in line with GDPR." : "Žádné složité grafy. Jednou měsíčně automaticky přijde e-mail s přehledem. Měříme jen se souhlasem návštěvníka, podle pravidel GDPR."}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-white/65">{en ? "No complicated charts. Once a month an automatic e-mail with an overview. Measured only with visitor consent, in line with GDPR." : "Žádné složité grafy. Jednou měsíčně automaticky přijde e-mail s přehledem. Měříme jen se souhlasem návštěvníka, podle pravidel GDPR."}</p>
       </div>
       <div className="grid sm:grid-cols-3 gap-3">
         {items.map(({ I, t, d }) => (
@@ -375,7 +383,7 @@ function Measuring() {
 
 
 /** Varianty loga: barevné, na tmavé, jednobarevné černé a bílé, na akcentu, samotná ikona. */
-function LogoVariants({ cs }: { cs: CaseStudy }) {
+function LogoVariants({ cs, slogan }: { cs: CaseStudy; slogan?: string }) {
   const { locale } = useI18n();
   const m = cs.logoMark!;
   const deep = cs.colors[0]?.hex ?? "#000", brand = cs.colors[1]?.hex ?? "#000", accent = cs.colors[2]?.hex ?? "#fc0", light = cs.colors[3]?.hex ?? "#fff";
@@ -419,6 +427,83 @@ function LogoVariants({ cs }: { cs: CaseStudy }) {
   );
 }
 
+
+/** Logo (symbol + název + podtitul) z vektoru značky. */
+function BrandLock({ cs, m1, m3, text, tag, scale = 1 }: { cs: CaseStudy; m1: string; m3: string; text: string; tag: string; scale?: number }) {
+  const m = cs.logoMark!;
+  const font = FONT_FAMILY[cs.fonts[0]]?.family;
+  return (
+    <span className="flex items-center" style={{ gap: 10 * scale }}>
+      <svg viewBox="0 0 64 64" style={{ width: 48 * scale, height: 48 * scale, ["--m1" as any]: m1, ["--m3" as any]: m3 }} aria-hidden dangerouslySetInnerHTML={{ __html: m.svg }} />
+      <span className="leading-none" style={{ fontFamily: font }}>
+        <span className="block font-extrabold tracking-tight" style={{ color: text, fontSize: 26 * scale }}>{cs.name}</span>
+        <span className="block font-bold uppercase" style={{ color: tag, fontSize: 9 * scale, letterSpacing: "0.2em", marginTop: 4 * scale }}>{m.tagline}</span>
+      </span>
+    </span>
+  );
+}
+
+/** Tiskoviny: vizitka (přední a zadní strana) a leták, kreslené z barev a loga značky. */
+function PrintSet({ cs }: { cs: CaseStudy }) {
+  const { locale } = useI18n();
+  const en = locale === "en";
+  const deep = cs.colors[0]?.hex ?? "#000", brand = cs.colors[1]?.hex ?? "#000", accent = cs.colors[2]?.hex ?? "#fc0";
+  const font = FONT_FAMILY[cs.fonts[0]]?.family;
+  const phone = cs.search?.phone ?? "";
+  const web = cs.search?.domain ?? "";
+  const slogan = cs.text[locale].brand.slogan;
+  const [flip, setFlip] = useState(false);
+  const Label = ({ children }: { children: React.ReactNode }) => <div className="mt-2 text-xs font-medium text-muted">{children}</div>;
+  return (
+    <div>
+      <div>
+        <button type="button" onClick={() => setFlip((f) => !f)} aria-label={en ? "Flip the business card" : "Otočit vizitku"} className="group block w-full max-w-[520px] [perspective:1400px]">
+          <div className={`relative aspect-[85/55] transition-transform duration-700 [transform-style:preserve-3d] shadow-[0_20px_40px_-20px_rgba(0,0,0,.45)] rounded-xl ${flip ? "[transform:rotateY(180deg)]" : ""}`}>
+        <div className="absolute inset-0 rounded-xl grid place-items-center [backface-visibility:hidden]" style={{ background: deep }}>
+          <BrandLock cs={cs} m1="#ffffff" m3={accent} text="#ffffff" tag={accent} scale={1.1} />
+        </div>
+        <div className="absolute inset-0 rounded-xl bg-white ring-1 ring-ink/10 p-6 flex flex-col justify-between text-left [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ fontFamily: font }}>
+          <div>
+            <div className="text-xl font-extrabold" style={{ color: deep }}>Pavel</div>
+            <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: brand }}>{en ? "owner and technician" : "majitel a technik"}</div>
+          </div>
+          <div className="flex items-end justify-between gap-3">
+            <div className="text-sm leading-snug" style={{ color: deep }}>
+              <div className="font-bold text-base">{phone}</div>
+              <div>{web}</div>
+            </div>
+            <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style={{ background: accent, color: deep }}>Nonstop 24/7</span>
+          </div>
+        </div>
+          </div>
+        </button>
+        <Label>{flip ? (en ? "Business card · back" : "Vizitka · zadní strana") : (en ? "Business card · front" : "Vizitka · přední strana")} · <span className="text-ink/60">{en ? "click to flip" : "kliknutím otočíte"} ↻</span></Label>
+      </div>
+    </div>
+  );
+}
+
+/** Merch: logo vložené do fotky prázdného předmětu (mockup). */
+function MerchSet({ cs }: { cs: CaseStudy }) {
+  const deep = cs.colors[0]?.hex ?? "#000", brand = cs.colors[1]?.hex ?? "#000", accent = cs.colors[2]?.hex ?? "#fc0";
+  return (
+    <div className="grid sm:grid-cols-2 gap-4">
+      {cs.images.merch!.map((it) => (
+        <div key={it.src} className="relative overflow-hidden rounded-2xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={it.src} alt={it.alt} loading="lazy" className="w-full aspect-[4/3] object-cover" />
+          <div className="absolute -translate-x-1/2 -translate-y-1/2 mix-blend-multiply" style={{ left: `${it.x}%`, top: `${it.y}%`, width: `${it.w}%` }}>
+            <div className="origin-center flex justify-center" style={{ transform: "scale(var(--s,1))" }}>
+              <BrandLock cs={cs} m1={brand} m3={accent} text={deep} tag={brand} scale={0.9} />
+            </div>
+          </div>
+          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 to-transparent px-4 pb-3 pt-8 text-sm font-medium text-white">{it.alt}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Služby, které klient dostal: názvy a tlačítka (stejné u všech projektů). */
 const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string] }> = {
   "weby-a-e-shopy": { cs: ["Webová stránka", "Chci webovou stránku"], en: ["Website", "I want a website"] },
@@ -426,7 +511,7 @@ const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string]
   "socialni-site": { cs: ["Sociální sítě", "Chci sociální sítě"], en: ["Social media", "I want social media"] },
 };
 
-function ServiceHeader({ slug, n, total }: { slug: string; n: number; total: number }) {
+function ServiceHeader({ slug, n, text }: { slug: string; n: number; total: number; text?: string }) {
   const { locale, path, servicePath } = useI18n();
   const b = SERVICE_BLOCK[slug]?.[locale];
   if (!b) return null;
@@ -435,8 +520,8 @@ function ServiceHeader({ slug, n, total }: { slug: string; n: number; total: num
     <div id={`sluzba-${slug}`} className="scroll-mt-28">
     <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-ink/15 pt-8 mb-12 sm:mb-14">
       <div>
-        <div className="text-sm font-semibold text-ember">{en ? "Service" : "Služba"} {String(n).padStart(2, "0")} / {String(total).padStart(2, "0")}</div>
-        <h2 className="mt-2 t-h2">{b[0]}</h2>
+        <h2 className="t-h2 flex items-baseline gap-3"><span className="text-ink/15">#{n}</span>{b[0]}</h2>
+        {text && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{text}</p>}
       </div>
       <div className="flex flex-wrap gap-3">
         <ButtonLink to={`${path("contact")}?sluzba=${slug}`} variant="dark">{b[1]}</ButtonLink>
@@ -456,7 +541,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
   const brand = cs.colors[1]?.hex ?? "#0B0B0C";
   const blocks = cs.services.filter((sl) => SERVICE_BLOCK[sl]);
   const nOf = (sl: string) => blocks.indexOf(sl) + 1;
-  const head = (sl: string) => blocks.includes(sl) ? <ServiceHeader slug={sl} n={nOf(sl)} total={blocks.length} /> : null;
+  const head = (sl: string) => blocks.includes(sl) ? <ServiceHeader slug={sl} n={nOf(sl)} total={blocks.length} text={t.solution.items?.find((x) => x.slug === sl)?.text} /> : null;
   const deep = cs.colors[0]?.hex ?? "#000";
 
   return (
@@ -470,7 +555,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <div>
               <a href={path("portfolio")} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-sm text-white/85 hover:bg-white/20">← Portfolio</a>
               <h1 className="mt-6 t-h1">{cs.name}</h1>
-              <p className="mt-3 t-h3 font-medium leading-snug text-white/85">{((x) => x.charAt(0).toUpperCase() + x.slice(1))(t.title.split(": ")[1] ?? t.title)}</p>
+              <p className="mt-3 t-h3 font-medium leading-snug text-white/85">{t.tagline ?? ((x) => x.charAt(0).toUpperCase() + x.slice(1))(t.title.split(": ")[1] ?? t.title)}</p>
               <div className="mt-8">
                 <div className="text-xs font-semibold uppercase tracking-wider text-white/50">{locale === "en" ? "Services we provided" : "Poskytnuté služby"}</div>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -492,32 +577,27 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Fakta + zadání + řešení; šipka na předělu vede z úvodu k obsahu */}
-      <section id="zadani" className="relative py-20 sm:py-28 scroll-mt-20">
-        <a href="#zadani" aria-label={locale === "en" ? "Scroll to the project" : "Přejít na projekt"}
-          className="absolute left-1/2 top-0 z-10 grid w-11 h-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-[0_10px_25px_-12px_rgba(0,0,0,.45)] ring-[5px] ring-paper hover:bg-paper transition-colors">
-          <ArrowDown className="w-[18px] h-[18px]" />
-        </a>
+      <section id="zadani" className="relative pt-12 sm:pt-16 pb-20 sm:pb-28 scroll-mt-20">
         <Container>
 
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
             <Reveal>
-              <Eyebrow>{t.brief.title}</Eyebrow>
-              <p className="mt-4 t-h3 font-medium leading-snug">{t.brief.text}</p>
+              <Eyebrow accent>{t.brief.title}</Eyebrow>
+              <p className="mt-2 t-h3 font-medium leading-snug">{t.brief.text}</p>
               {cs.kind !== "klient" && (
                 <p className="mt-5 text-sm text-muted">{t.note}</p>
               )}
             </Reveal>
             <Reveal delay={0.08}>
-              <Eyebrow>{t.solution.title}</Eyebrow>
+              <Eyebrow accent>{t.solution.title}</Eyebrow>
               {t.solution.items ? (
-                <ol className="mt-2 divide-y divide-ink/10">
+                <ol className="mt-0 divide-y divide-ink/10">
                   {t.solution.items.map((it, i) => (
                     <li key={it.slug}>
-                      <a href={`#sluzba-${it.slug}`} className="group flex gap-4 py-5">
-                        <span className="font-display text-sm font-bold text-ember pt-1">{String(i + 1).padStart(2, "0")}</span>
-                        <span>
-                          <span className="flex items-center gap-2 font-display text-2xl font-bold group-hover:text-ember transition-colors">{SERVICE_BLOCK[it.slug]?.[locale][0] ?? it.slug}<ArrowDown className="w-4 h-4 opacity-40 group-hover:opacity-100" /></span>
-                          <span className="mt-2 block text-[15px] leading-relaxed text-muted">{it.why && <span className="font-medium text-ink">{it.why} </span>}{it.text}</span>
+                      <a href={`#sluzba-${it.slug}`} className="group block py-5">
+                        <span className="block">
+                          <span className="flex items-baseline gap-2 font-display text-xl font-bold"><span className="text-ink/15">#{i + 1}</span><span className="group-hover:text-ember transition-colors">{SERVICE_BLOCK[it.slug]?.[locale][0] ?? it.slug}</span><ArrowDown className="w-4 h-4 self-center opacity-40 group-hover:opacity-100" /></span>
+                          <span className="mt-2 block text-[15px] leading-relaxed text-ink/75">{it.why ?? it.text}</span>
                         </span>
                       </a>
                     </li>
@@ -537,16 +617,19 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
           {t.process && (
             <div className="mt-20 sm:mt-24">
               <Reveal className="max-w-2xl">
-                <Eyebrow>{t.process.title}</Eyebrow>
-                <p className="mt-4 t-lead text-muted">{t.process.intro}</p>
+                <Eyebrow accent>{t.process.title}</Eyebrow>
               </Reveal>
-              <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <ol className="relative mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* spojovací čára: kroky na sebe navazují */}
+                <span aria-hidden className="hidden lg:block absolute left-[12.5%] right-[12.5%] bottom-5 h-0.5 bg-gradient-to-r from-ember/60 via-ember/40 to-ember/60" />
                 {t.process.steps.map((st, i) => (
                   <Reveal key={st.title} delay={i * 0.06} className="h-full">
-                    <li className="h-full rounded-3xl bg-white border border-ink/10 p-6 flex flex-col">
-                      <span className="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="mt-3 font-display text-xl font-bold">{st.title}</span>
+                    <li className="h-full flex flex-col">
+                      <span className="flex-1 rounded-3xl bg-white border border-ink/10 p-6 flex flex-col">
+                      <span className="font-display text-xl font-bold">{st.title}</span>
                       <span className="mt-2 text-[15px] leading-relaxed text-muted flex-1">{st.text.split("**").map((part, k) => k % 2 ? <strong key={k} className="font-semibold text-ink">{part}</strong> : part)}</span>
+                      </span>
+                      <span className="relative z-10 mt-4 mx-auto grid w-10 h-10 place-items-center rounded-full bg-paper border-2 border-ember font-display text-sm font-bold text-ember">{i + 1}</span>
                     </li>
                   </Reveal>
                 ))}
@@ -561,8 +644,14 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         <Container>{head("design-a-branding")}</Container>
         <Container className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
-            <Eyebrow>{t.brand.title}</Eyebrow>
-            <p className="mt-4 t-lead text-muted">{t.brand.text}</p>
+            <Eyebrow accent>{t.brand.title}</Eyebrow>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.brand.text}</p>
+            {t.brand.slogan && (
+              <div className="mt-8 rounded-2xl p-6 bg-white ring-1 ring-ink/10">
+                <div className="text-xs font-semibold uppercase tracking-wider text-muted">{locale === "en" ? "Slogan (Czech)" : "Slogan"}</div>
+                <p className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight" style={{ fontFamily: FONT_FAMILY[cs.fonts[0]]?.family, color: deep }}>{t.brand.slogan}</p>
+              </div>
+            )}
             <div className="mt-8 grid grid-cols-4 gap-3">
               {cs.colors.map((c) => (
                 <div key={c.hex}>
@@ -587,8 +676,8 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         {cs.fonts.some((n) => FONT_FAMILY[n]) && (
           <Container className="mt-16 sm:mt-20">
             <Reveal>
-              <Eyebrow>{locale === "en" ? "Typography" : "Písma"}</Eyebrow>
-              <p className="mt-4 t-lead text-muted max-w-2xl">{locale === "en"
+              <Eyebrow accent>{locale === "en" ? "Typography" : "Písma"}</Eyebrow>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted max-w-2xl">{locale === "en"
                 ? "A distinctive font for headings, a highly readable one for text. Both with full Czech diacritics and enough weights for the website, car wrap and social posts."
                 : "Výrazné písmo na nadpisy a dobře čitelné na text. Obě s plnou českou diakritikou a dostatkem řezů pro web, polep auta i příspěvky na sítě."}</p>
             </Reveal>
@@ -603,19 +692,20 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       <section className="pb-20 sm:pb-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <Eyebrow>{t.print.title}</Eyebrow>
-            <p className="mt-4 t-lead text-muted">{t.print.text}</p>
+            <Eyebrow accent>{t.print.title}</Eyebrow>
           </Reveal>
           {/* Vizualizace v reálu: fotky vedle sebe, kliknutím se zvětší */}
+          <h3 className="mt-4 font-display text-xl font-bold">{locale === "en" ? "Vehicle wrap" : "Polep auta"} <span className="ml-1 font-sans text-sm font-normal text-muted">{locale === "en" ? "mockup (visualisation)" : "mockup (vizualizace)"}</span></h3>
           {cs.images.photos && (<>
-            <p className="mt-10 text-sm text-muted">{locale === "en" ? "Photos are visualisations: the wrap is placed into stock photos, not the company's real vehicles." : "Fotky jsou vizualizace: polep je do nich vložený, auta nejsou skutečná vozidla firmy."}</p>
             <div className="mt-4 grid sm:grid-cols-3 gap-4">
               {cs.images.photos.map((ph, k) => (
                 <Reveal key={ph.src} delay={k * 0.06}>
                   <Zoom src={ph.src} alt={ph.alt} w={ph.w} h={ph.h}>
-                    <Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes="(min-width: 640px) 400px, 100vw" className="w-full aspect-[4/3] object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]" />
+                    <div className="relative overflow-hidden rounded-2xl">
+                      <Image src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} sizes="(min-width: 640px) 400px, 100vw" className="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pb-3 pt-8 text-left text-sm font-medium text-white">{ph.alt}</span>
+                    </div>
                   </Zoom>
-                  <p className="mt-2 text-sm text-muted">{ph.alt}</p>
                 </Reveal>
               ))}
             </div>
@@ -625,14 +715,22 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             {cs.images.print.map((pr, k) => (
               <Reveal key={pr.src} delay={k * 0.06}>
                 <Zoom src={pr.src} alt={pr.alt} w={1600} h={600} dark bg="#ffffff">
-                  <div className="h-40 rounded-2xl p-6 flex items-center justify-center bg-white border border-ink/10">
+                  <div className="relative h-44 rounded-2xl px-6 pt-5 pb-9 flex items-center justify-center bg-white border border-ink/10">
                     <Image src={pr.src} alt={pr.alt} width={1200} height={600} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                    <span className="absolute left-4 bottom-3 text-xs font-medium text-muted">{pr.alt}</span>
                   </div>
                 </Zoom>
-                <p className="mt-2 text-sm text-muted">{pr.alt}</p>
               </Reveal>
             ))}
           </div>
+          {cs.logoMark && (<>
+            <h3 className="mt-14 font-display text-xl font-bold">{locale === "en" ? "Print" : "Tiskoviny"}</h3>
+            <div className="mt-4"><PrintSet cs={cs} /></div>
+          </>)}
+          {cs.logoMark && cs.images.merch && (<>
+            <h3 className="mt-14 font-display text-xl font-bold">Merch</h3>
+            <div className="mt-4"><MerchSet cs={cs} /></div>
+          </>)}
         </Container>
       </section>
 
@@ -672,7 +770,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <div className="mt-20 sm:mt-24 border-t border-white/10 pt-14 sm:pt-16">
               <Reveal className="text-center text-white max-w-2xl mx-auto">
                 <p className="t-h3 font-medium">{locale === "en" ? "Found on Google and Seznam" : "K nalezení na Googlu i Seznamu"}</p>
-                <p className="mt-3 text-white/65">{locale === "en"
+                <p className="mt-3 text-[15px] leading-relaxed text-white/65">{locale === "en"
                   ? "The website is built for search engines from the start (SEO): page titles, descriptions, speed and structured data. We also set up a Google Business Profile and a Firmy.cz listing, so people find the business on the map too."
                   : "Web je od začátku stavěný pro vyhledávače (SEO): názvy stránek, popisy, rychlost a strukturovaná data. K tomu jsme založili firemní profil na Googlu a záznam na Firmy.cz, aby firmu lidé našli i na mapě."}</p>
               </Reveal>
@@ -689,12 +787,10 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       <section className="pt-4 pb-20 sm:pb-28">
         <Container>
           {head("socialni-site")}
-          <Reveal className="max-w-2xl">
-            <p className="t-lead text-muted">{t.social.text}</p>
-          </Reveal>
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-10 items-center">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-10 items-center">
             {/* Instagram v telefonu */}
             <Reveal>
+              <p className="mx-auto mb-2 pl-7 text-xs text-muted" style={{ width: PHONE_W + 20 }}>{locale === "en" ? "visualisation" : "vizualizace"}</p>
               <div className="mx-auto w-fit rounded-[40px] bg-[#151517] p-2.5 shadow-[0_30px_60px_-25px_rgba(0,0,0,.5)]">
                 <div data-lenis-prevent className="overflow-y-auto overscroll-contain rounded-[32px] bg-white text-[#0f0f0f] text-[13px]" style={{ width: PHONE_W, height: PHONE_H }}>
                   <div className="sticky top-0 z-10 bg-white/95 backdrop-blur px-4 pt-4 pb-2 flex items-center justify-between">

@@ -220,7 +220,7 @@ export const story = [
 /** Pruh s čísly pod úvodem. Jen pravdivé údaje; až budou projekty, přidejte např. { value: "12", unit: "", label: "dokončených projektů" }. */
 export const stats = [
   { value: "4", unit: "+", label: "roky praxe v IT" },
-  { value: "9", unit: "", label: "oblastí digitálu" },
+  { value: "9", unit: "", label: "služeb na jednom místě" },
   { value: "24", unit: " h", label: "na odpověď" },
   { value: "0", unit: " Kč", label: "za úvodní konzultaci" },
 ];

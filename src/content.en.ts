@@ -177,7 +177,7 @@ export const paths = [
 
 export const stats = [
   { value: "4", unit: "+", label: "years of IT experience" },
-  { value: "9", unit: "", label: "areas of digital" },
+  { value: "9", unit: "", label: "services in one place" },
   { value: "24", unit: " h", label: "response time" },
   { value: "0", unit: " CZK", label: "for the first consultation" },
 ];

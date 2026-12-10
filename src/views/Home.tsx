@@ -4,7 +4,7 @@ import { HeroMark } from "../components/HeroMark";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, UserRound, Quote } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, UserRound, Quote } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
 import { SplitReveal } from "../components/fx";
@@ -27,13 +27,14 @@ function SectionHead({ eyebrow, title, text, light = false }: { eyebrow: string;
 function Hero() {
   const { c, t, path } = useI18n();
   return (
+    <>
     <section className="relative overflow-hidden bg-ink text-white">
       {/* Pozadí: jemná mřížka + oranžová záře */}
       <div className="absolute inset-0 bg-grid pointer-events-none" />
       <div className="absolute -top-48 -right-40 w-[760px] h-[760px] glow [--a:.25] pointer-events-none" />
       <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] glow [--a:.10] pointer-events-none" />
 
-      <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
+      <Container className="relative pt-40 sm:pt-48 pb-16 sm:pb-20">
         <div className="relative">
         {/* Vpravo velká zápalka z loga se štítky služeb (jen na větších obrazovkách) */}
         <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-[45%] w-[300px] xl:w-[400px]">
@@ -55,33 +56,26 @@ function Hero() {
         </div>
         </div>
 
-        {/* Pruh s čísly: jen pravdivé údaje, které zákazníkovi něco slibují */}
-        <dl className="hero-rise relative mt-16 sm:mt-20 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+      </Container>
+      {/* Pruh s čísly: součást úvodu (stejné pozadí s mřížkou a září), oddělený čarou a jemně prosvětlený */}
+      <div className="relative border-t border-white/10 bg-white/[0.03]">
+      <Container className="py-8 sm:py-9">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-6">
           {c.stats.map((st) => (
-            <div key={st.label}>
+            <div key={st.label} className="text-center lg:border-l lg:border-white/10 lg:first:border-l-0">
               <dt className="sr-only">{st.label}</dt>
-              <dd className="font-display font-bold tracking-[-0.03em] text-4xl sm:text-5xl leading-none text-white">
+              <dd className="font-display font-bold tracking-[-0.03em] text-3xl sm:text-4xl leading-none text-white">
                 {st.value}<span className="text-ember">{st.unit}</span>
               </dd>
-              <dd className="mt-2 text-sm sm:text-[15px] text-white/60">{st.label}</dd>
+              <dd className="mt-1.5 text-sm text-white/60">{st.label}</dd>
             </div>
           ))}
         </dl>
       </Container>
-
-      {/* Šipka dolů: naznačuje, že stránka pokračuje */}
-      <motion.a
-        href="#co-delame"
-        aria-label={t.home.scrollDown}
-        onClick={(e) => { e.preventDefault(); document.getElementById("co-delame")?.scrollIntoView({ behavior: "smooth" }); }}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:border-white hover:bg-white/10 hover:text-white transition-colors duration-300"
-      >
-        <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
-          <ArrowDown className="w-5 h-5" />
-        </motion.span>
-      </motion.a>
+      </div>
     </section>
+
+    </>
   );
 }
 
@@ -104,7 +98,7 @@ function Services() {
   };
   const arrow = "absolute top-1/2 -translate-y-1/2 z-10 hidden sm:flex w-12 h-12 rounded-full bg-white border border-ink/15 shadow-[0_6px_20px_-6px_rgba(11,11,12,0.25)] items-center justify-center text-ink transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink disabled:bg-paper disabled:text-ink/25 disabled:border-ink/10 disabled:shadow-none disabled:cursor-default disabled:hover:bg-paper disabled:hover:text-ink/25";
   return (
-    <section id="co-delame" className="py-20 sm:py-28 bg-white border-b border-ink/10 scroll-mt-16">
+    <section id="co-delame" className="relative pt-14 sm:pt-20 pb-20 sm:pb-28 bg-white border-b border-ink/10 scroll-mt-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHead eyebrow={t.home.whatWeDo} title={t.home.servicesTitle} text={t.home.servicesText} />

@@ -168,3 +168,12 @@
 .guide-prose input[type="checkbox"] { margin-right: 0.4rem; accent-color: var(--color-ember); }
 .guide-prose .guide-secret { background: #FFF8EB; border: 1px solid #F5D9A8; border-radius: 18px; padding: 1.25rem 1.4rem; }
 .guide-prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4rem; }
+
+/* Otevírání galerií a zvětšených obrázků: plynule, ne skokem */
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-pop { from { opacity: 0; transform: scale(.94) translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes modal-swap { from { opacity: .3; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.modal-fade { animation: modal-fade .28s ease-out both; }
+.modal-pop { animation: modal-pop .4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.modal-swap { animation: modal-swap .35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .modal-fade, .modal-pop, .modal-swap { animation: none; } }

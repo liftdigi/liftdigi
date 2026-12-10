@@ -18,8 +18,8 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`max-w-7xl mx-auto px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <div className={`text-sm font-semibold ${light ? "text-white/60" : "text-muted"}`}>{children}</div>;
+export function Eyebrow({ children, light = false, accent = false }: { children: ReactNode; light?: boolean; accent?: boolean }) {
+  return <div className={`font-semibold ${accent ? "text-lg text-ember" : light ? "text-sm text-white/60" : "text-sm text-muted"}`}>{children}</div>;
 }
 
 /** Ručně kreslené oranžové podtržení slova. */
