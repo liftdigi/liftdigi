@@ -87,9 +87,8 @@ export const caseStudies: CaseStudy[] = [
       social: ["feed-1", "foto-post-1", "feed-2", "feed-3", "feed-5", "foto-post-2", "feed-4", "foto-post-3", "feed-6", "feed-7", "feed-8", "feed-9"].map((f) => img(`${f}.jpg`)),
       cover: img("fb-cover.jpg"),
       print: [
-        { src: img("auto-bok.png"), alt: "Polep na bok auta" },
-        { src: img("sklo.png"), alt: "Samolepka na zadní sklo" },
-        { src: img("kulata.png"), alt: "Kulatá samolepka" },
+        { src: img("auto-bok.png"), alt: "Polep na bok dodávky" },
+        { src: img("auto-zad.png"), alt: "Polep na zadní dveře" },
       ],
       photos: [
         { src: img("foto-dodavka.jpg"), alt: "Polep na boku dodávky", w: 1600, h: 900 },
@@ -124,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
         mobile: { title: "Na počítači, tabletu i mobilu", text: "Většina lidí hledá řemeslníka v telefonu, často v nouzi. Proto krátké texty, velká tlačítka a telefon vždy na jedno klepnutí. Vyzkoušejte si web na všech zařízeních." },
         brand: { title: "Logo a barvy", text: "Symbol nekonečného toku (odpad zase teče) v tyrkysové barvě, která působí čistě a důvěryhodně. Žlutá upoutá pozornost na tlačítkách a na autě." },
         social: { title: "Sociální sítě", text: "Ucelená sada příspěvků se stejným vizuálem: služby, garance a kontakt, proložené fotkami z práce. Ukazují skutečné lidi a řemeslo, takže profil působí živě a důvěryhodně hned od začátku." },
-        print: { title: "Doplňky značky", text: "Polep auta, samolepka na sklo i kulatá samolepka na zařízení u zákazníka. Auto je nejlevnější reklama řemeslníka: telefon čitelný z dálky a stejné barvy jako na webu." },
+        print: { title: "Polep dodávky", text: "Polep na bok a na zadní dveře. Auto je nejlevnější reklama řemeslníka: telefon čitelný z dálky a stejné barvy jako na webu." },
         values: {
           title: "Jak jsme přemýšleli",
           items: [
@@ -165,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
         mobile: { title: "On desktop, tablet and mobile", text: "Most people look for a tradesman on their phone, often in an emergency. Hence short copy, big buttons and the phone number always one tap away. Try the website on every device." },
         brand: { title: "Logo & colours", text: "An infinite-flow symbol (the drain flows again) in a teal that feels clean and trustworthy. Yellow draws attention to buttons and the van." },
         social: { title: "Social media", text: "A consistent set of posts with the same look: services, guarantees and contact, mixed with photos from the job. Real people and real craft make the profile feel alive and trustworthy from day one." },
-        print: { title: "Brand extras", text: "A vehicle wrap, a rear-window sticker and a round sticker for the customer's appliances. A van is a tradesman's cheapest advert: a phone number readable from afar, in the same colours as the website." },
+        print: { title: "Van wrap", text: "A wrap for the side and the rear doors. A van is a tradesman's cheapest advert: a phone number readable from afar, in the same colours as the website." },
         values: {
           title: "How we thought about it",
           items: [

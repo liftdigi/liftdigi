@@ -35,7 +35,7 @@ function FontSpecimen({ name, index, accent }: { name: string; index: number; ac
         </div>
         <div className="text-7xl sm:text-8xl font-bold leading-none" style={{ color: accent }}>Aa</div>
       </div>
-      <ul className="mt-7 divide-y divide-ink/10 border-y border-ink/10">
+      <ul className="mt-7 divide-y divide-ink/10 border-t border-ink/10">
         {f.weights.map((w) => (
           <li key={w} className="flex items-baseline justify-between gap-4 py-2.5">
             <span className={`${index === 0 ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} truncate`} style={{ fontWeight: w }}>{sample}</span>
@@ -347,7 +347,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <Reveal delay={0.08}>
               <Eyebrow>{t.solution.title}</Eyebrow>
               {t.solution.items ? (
-                <ol className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+                <ol className="mt-2 divide-y divide-ink/10">
                   {t.solution.items.map((it, i) => (
                     <li key={it.slug}>
                       <a href={`#sluzba-${it.slug}`} className="group flex gap-4 py-5">
@@ -474,11 +474,11 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             </div>
           </>)}
           {/* Návrhy tiskovin: menší karty v jedné řadě, kliknutím se zobrazí celé */}
-          <div className="mt-4 grid sm:grid-cols-3 gap-4">
+          <div className={`mt-4 grid gap-4 ${cs.images.print.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
             {cs.images.print.map((pr, k) => (
               <Reveal key={pr.src} delay={k * 0.06}>
-                <Zoom src={pr.src} alt={pr.alt} w={1600} h={600} dark bg={k === 0 ? "#ffffff" : deep}>
-                  <div className={`h-40 rounded-2xl p-6 flex items-center justify-center ${k === 0 ? "bg-white border border-ink/10" : ""}`} style={k === 0 ? undefined : { background: deep }}>
+                <Zoom src={pr.src} alt={pr.alt} w={1600} h={600} dark bg="#ffffff">
+                  <div className="h-40 rounded-2xl p-6 flex items-center justify-center bg-white border border-ink/10">
                     <Image src={pr.src} alt={pr.alt} width={1200} height={600} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105" />
                   </div>
                 </Zoom>
