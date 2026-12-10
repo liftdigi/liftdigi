@@ -44,7 +44,9 @@ export interface CaseStudy {
     facts: { label: string; value: string }[];
     brief: { title: string; text: string };
     /** Co jsme udělali: po službách (slug) a proč; `points` = starší tvar jako seznam */
-    solution: { title: string; points?: string[]; items?: { slug: string; text: string }[] };
+    solution: { title: string; points?: string[]; items?: { slug: string; why?: string; text: string }[] };
+    /** Průběh spolupráce: kroky, varianty na výběr (odkaz na všechny návrhy loga) */
+    process?: { title: string; intro: string; steps: { title: string; text: string }[] };
     mobile: { title: string; text: string };
     brand: { title: string; text: string };
     social: { title: string; text: string };
@@ -132,12 +134,22 @@ export const caseStudies: CaseStudy[] = [
           title: "Zadání",
           text: "Pavel z Brna začínal se živností na čištění odpadů jen s telefonem a dodávkou. Neměl web, logo ani firemní profily, a zákazníci ho tak na internetu nenašli. Potřeboval, aby z něj byla firma, kterou si lidé zapamatují a hned jí uvěří.",
         },
+        process: {
+          title: "Jak probíhala spolupráce",
+          intro: "Nedáváme jedno logo a jeden web se slovy „hotovo“. Připravíme několik variant, vybíráme společně a průběžně ukazujeme, jak práce postupuje.",
+          steps: [
+            { title: "Úvodní schůzka", text: "Co Pavel dělá, kdo jsou jeho zákazníci a co od webu i značky čeká." },
+            { title: "Výběr loga", text: "Připravili jsme **několik návrhů loga** a společně vybrali to, které se Pavlovi líbilo a nejlépe sedí k oboru." },
+            { title: "Návrh webu", text: "Vzhled webu jsme ukázali v **několika variantách**, vybrali společně a pak ladili na živém odkazu podle Pavlových připomínek." },
+            { title: "Spuštění a předání", text: "Web, profily na Googlu a sítích i podklady k polepu jsme předali. Všechny účty patří Pavlovi." },
+          ],
+        },
         solution: {
           title: "Co jsme udělali",
           items: [
-            { slug: "weby-a-e-shopy", text: "Prezentace na internetu je dnes základ a web je její středobod. Funguje jako digitální vizitka: na jednom místě se člověk dozví, co Pavel dělá, kde působí, kolik to stojí a jak ho zastihnout. Soustředili jsme se na přehlednost, důvěryhodnost a jasná tlačítka akce: telefon je vždy na jedno klepnutí, místo vymyšlených hvězdiček konkrétní garance a web je rychlý i na mobilu." },
-            { slug: "design-a-branding", text: "Značka dělá z řemeslníka firmu, kterou si lidé zapamatují a poznají. Pavel jezdí po Brně dodávkou celý den, proto polep: reklama v reálném světě, kterou vidí každý kolem a která nic dalšího nestojí. Soustředili jsme se na zapamatovatelné logo, čitelnost z dálky a jednotné barvy a písma na autě, webu i sítích." },
-            { slug: "socialni-site", text: "Na sítích lidé nejlépe uvidí, jak práce probíhá, a poznají člověka, kterému pouští domů někoho cizího. Krátká videa a fotky z práce budují důvěru víc než jakýkoli text. Soustředili jsme se na tvář firmy a skutečnou práci: profil, stories a 12 příspěvků v jednotném vizuálu, aby profil působil živě od prvního dne." },
+            { slug: "weby-a-e-shopy", why: "Prezentace na internetu je dnes základ a web je její středobod.", text: "Funguje jako digitální vizitka: na jednom místě se člověk dozví, co Pavel dělá, kde působí, kolik to stojí a jak ho zastihnout. Soustředili jsme se na přehlednost, důvěryhodnost a jasná tlačítka akce: telefon je vždy na jedno klepnutí, místo vymyšlených hvězdiček konkrétní garance a web je rychlý i na mobilu." },
+            { slug: "design-a-branding", why: "Značka dělá z řemeslníka firmu, kterou si lidé zapamatují a poznají.", text: "Pavel jezdí po Brně dodávkou celý den, proto polep: reklama v reálném světě, kterou vidí každý kolem a která nic dalšího nestojí. Soustředili jsme se na zapamatovatelné logo, čitelnost z dálky a jednotné barvy a písma na autě, webu i sítích." },
+            { slug: "socialni-site", why: "Na sítích lidé nejlépe uvidí, jak práce probíhá, a poznají člověka, kterému pouští domů někoho cizího. Krátká videa a fotky z práce budují důvěru víc než jakýkoli text.", text: "Soustředili jsme se na tvář firmy a skutečnou práci: profil, stories a 12 příspěvků v jednotném vizuálu, aby profil působil živě od prvního dne." },
           ],
         },
         mobile: { title: "Na počítači, tabletu i mobilu", text: "Většina lidí hledá řemeslníka v telefonu, často v nouzi. Proto krátké texty, velká tlačítka a telefon vždy na jedno klepnutí. Vyzkoušejte si web na všech zařízeních." },
@@ -153,7 +165,7 @@ export const caseStudies: CaseStudy[] = [
             { title: "Měřitelné", text: "U skutečného klienta měříme kliky na telefon a poptávky, abychom věděli, co funguje." },
           ],
         },
-        note: "Průtok i Pavel jsou fiktivní. Projekt ukazuje, jak bychom postupovali u skutečného klienta.",
+        note: "Jedná se o ukázkový, fiktivní projekt.",
         ctaTitle: "Chcete podobný web a značku?",
         ctaDemo: "Otevřít web",
         ctaContact: "Chci podobný projekt",
@@ -173,12 +185,22 @@ export const caseStudies: CaseStudy[] = [
           title: "The brief",
           text: "Pavel from Brno started his drain cleaning business with just a phone and a van. He had no website, logo or business profiles, so customers couldn't find him online. He needed to become a business people remember and trust right away.",
         },
+        process: {
+          title: "How the collaboration went",
+          intro: "We don't hand over one logo and one website and call it done. We prepare several options, choose together and show progress along the way.",
+          steps: [
+            { title: "Kick-off meeting", text: "What Pavel does, who his customers are and what he expects from the website and brand." },
+            { title: "Choosing the logo", text: "We prepared **several logo concepts** and chose together the one Pavel liked and that fits the trade best." },
+            { title: "Website design", text: "We showed the website in **several visual directions**, picked one together and refined it on a live link based on Pavel's feedback." },
+            { title: "Launch and handover", text: "We handed over the website, Google and social profiles and the van wrap artwork. All accounts belong to Pavel." },
+          ],
+        },
         solution: {
           title: "What we did",
           items: [
-            { slug: "weby-a-e-shopy", text: "Being present online is the basis today, and the website is at its centre. It works as a digital business card: in one place people learn what Pavel does, where he works, what it costs and how to reach him. We focused on clarity, trust and clear calls to action: the phone is always one tap away, concrete guarantees replace made-up star ratings, and the site is fast on mobile." },
-            { slug: "design-a-branding", text: "A brand turns a tradesman into a business people remember and recognise. Pavel drives around Brno in his van all day, so a wrap is advertising in the real world that everyone sees and that costs nothing extra. We focused on a memorable logo, readability from afar and consistent colours and fonts across the van, website and social media." },
-            { slug: "socialni-site", text: "Social media is where people best see how the work is done and get to know the person they let into their home. Short videos and photos from the job build more trust than any text. We focused on the face of the business and real work: a profile, stories and 12 posts with consistent visuals, so it feels alive from day one." },
+            { slug: "weby-a-e-shopy", why: "Being present online is the basis today, and the website is at its centre.", text: "It works as a digital business card: in one place people learn what Pavel does, where he works, what it costs and how to reach him. We focused on clarity, trust and clear calls to action: the phone is always one tap away, concrete guarantees replace made-up star ratings, and the site is fast on mobile." },
+            { slug: "design-a-branding", why: "A brand turns a tradesman into a business people remember and recognise.", text: "Pavel drives around Brno in his van all day, so a wrap is advertising in the real world that everyone sees and that costs nothing extra. We focused on a memorable logo, readability from afar and consistent colours and fonts across the van, website and social media." },
+            { slug: "socialni-site", why: "Social media is where people best see how the work is done and get to know the person they let into their home. Short videos and photos from the job build more trust than any text.", text: "We focused on the face of the business and real work: a profile, stories and 12 posts with consistent visuals, so it feels alive from day one." },
           ],
         },
         mobile: { title: "On desktop, tablet and mobile", text: "Most people look for a tradesman on their phone, often in an emergency. Hence short copy, big buttons and the phone number always one tap away. Try the website on every device." },
@@ -194,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
             { title: "Measurable", text: "For a real client we track phone taps and enquiries, so we know what works." },
           ],
         },
-        note: "Průtok and Pavel are fictional. The project shows how we would approach a real client.",
+        note: "This is a fictional showcase project.",
         ctaTitle: "Want a similar website and brand?",
         ctaDemo: "Open website",
         ctaContact: "I want a similar project",

@@ -424,14 +424,16 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <div>
               <a href={path("portfolio")} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-sm text-white/85 hover:bg-white/20">← Portfolio</a>
               <h1 className="mt-6 t-h1">{cs.name}</h1>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {services.map((st) => <li key={st} className="rounded-full bg-white text-ink px-3.5 py-1.5 text-sm font-semibold">{st}</li>)}
-                <li className="rounded-full border border-white/30 px-3.5 py-1.5 text-sm text-white/80">{cs.kind === "klient" ? (locale === "en" ? "Client project" : "Klientský projekt") : (locale === "en" ? "Showcase project" : "Ukázkový projekt")}</li>
-              </ul>
-              <p className="mt-7 t-h3 font-medium leading-snug">{((x) => x.charAt(0).toUpperCase() + x.slice(1))(t.title.split(": ")[1] ?? t.title)}</p>
+              <p className="mt-3 t-h3 font-medium leading-snug text-white/85">{((x) => x.charAt(0).toUpperCase() + x.slice(1))(t.title.split(": ")[1] ?? t.title)}</p>
+              <div className="mt-8">
+                <div className="text-xs font-semibold uppercase tracking-wider text-white/50">{locale === "en" ? "Services we provided" : "Poskytnuté služby"}</div>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {services.map((st) => <li key={st} className="rounded-full bg-white text-ink px-3.5 py-1.5 text-sm font-semibold">{st}</li>)}
+                </ul>
+              </div>
             </div>
             {/* Obálka projektu v jeho barvách */}
-            <div className="relative w-full max-w-[460px] lg:justify-self-end aspect-[2/1] rounded-[28px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]" style={{ background: `radial-gradient(ellipse 80% 80% at 80% 0%, rgba(255,255,255,.16), transparent 60%), linear-gradient(150deg, ${brand}, ${deep})` }}>
+            <div className="relative w-full max-w-[460px] justify-self-center aspect-[2/1] rounded-[28px] overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]" style={{ background: `radial-gradient(ellipse 80% 80% at 80% 0%, rgba(255,255,255,.16), transparent 60%), linear-gradient(150deg, ${brand}, ${deep})` }}>
               <div className="absolute inset-0 grid place-items-center px-10 pt-4 pb-10">
                 <Image src={cs.images.logo} alt={`${cs.name}: logo`} width={556} height={256} priority className="w-full max-w-[260px] h-auto drop-shadow-[0_20px_30px_rgba(0,0,0,.25)]" />
               </div>
@@ -455,6 +457,9 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <Reveal>
               <Eyebrow>{t.brief.title}</Eyebrow>
               <p className="mt-4 t-h3 font-medium leading-snug">{t.brief.text}</p>
+              {cs.kind !== "klient" && (
+                <p className="mt-5 text-sm text-muted">{t.note}</p>
+              )}
             </Reveal>
             <Reveal delay={0.08}>
               <Eyebrow>{t.solution.title}</Eyebrow>
@@ -466,7 +471,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
                         <span className="font-display text-sm font-bold text-ember pt-1">{String(i + 1).padStart(2, "0")}</span>
                         <span>
                           <span className="flex items-center gap-2 font-display text-2xl font-bold group-hover:text-ember transition-colors">{SERVICE_BLOCK[it.slug]?.[locale][0] ?? it.slug}<ArrowDown className="w-4 h-4 opacity-40 group-hover:opacity-100" /></span>
-                          <span className="mt-2 block text-[15px] leading-relaxed text-muted">{it.text}</span>
+                          <span className="mt-2 block text-[15px] leading-relaxed text-muted">{it.why && <span className="font-medium text-ink">{it.why} </span>}{it.text}</span>
                         </span>
                       </a>
                     </li>
@@ -483,6 +488,25 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
               )}
             </Reveal>
           </div>
+          {t.process && (
+            <div className="mt-20 sm:mt-24">
+              <Reveal className="max-w-2xl">
+                <Eyebrow>{t.process.title}</Eyebrow>
+                <p className="mt-4 t-lead text-muted">{t.process.intro}</p>
+              </Reveal>
+              <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {t.process.steps.map((st, i) => (
+                  <Reveal key={st.title} delay={i * 0.06} className="h-full">
+                    <li className="h-full rounded-3xl bg-white border border-ink/10 p-6 flex flex-col">
+                      <span className="font-display text-sm font-bold text-ember">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mt-3 font-display text-xl font-bold">{st.title}</span>
+                      <span className="mt-2 text-[15px] leading-relaxed text-muted flex-1">{st.text.split("**").map((part, k) => k % 2 ? <strong key={k} className="font-semibold text-ink">{part}</strong> : part)}</span>
+                    </li>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          )}
         </Container>
       </section>
 
