@@ -3,12 +3,13 @@ import { Link, NavLink, Navigate, Route, Routes, useNavigate } from "react-route
 import type { Session } from "@supabase/supabase-js";
 import {
   LayoutDashboard, Inbox, Users, Briefcase, CheckSquare, StickyNote, Tag, Image, Quote, Building2, HelpCircle, Contact,
-  LogOut, Menu, X, ExternalLink, Loader2, ArrowRight, MailCheck,
+  LogOut, Menu, X, ExternalLink, Loader2, ArrowRight, MailCheck, GraduationCap,
 } from "lucide-react";
 import { supabase, supabaseReady } from "../lib/supabase";
 import { Logo } from "../components/Logo";
 import { sections, contactFields, JOB_STATUSES } from "./schemas";
 import { CollectionManager } from "./CollectionManager";
+import { Academy } from "./Academy";
 import { useCollection, getSetting, saveSetting, formatPrice, formatDate } from "./data";
 
 const ICONS: Record<string, any> = {
@@ -81,6 +82,8 @@ function Layout({ email, children }: { email: string; children: ReactNode }) {
       <div className="mt-5 mb-1 px-3 text-xs uppercase tracking-wider text-white/35">Web</div>
       {sections.filter((s) => s.group === "web").map((s) => item(`/admin/${s.id}`, s.title, ICONS[s.id]))}
       {item("/admin/kontakty", "Kontakty a odkazy", Contact)}
+      <div className="mt-5 mb-1 px-3 text-xs uppercase tracking-wider text-white/35">Know-how</div>
+      {item("/admin/akademie", "Akademie", GraduationCap)}
     </nav>
   );
   return (
@@ -240,6 +243,7 @@ export function AdminApp({ session, ready }: { session: Session | null; ready: b
         <Route index element={<Dashboard />} />
         {sections.map((s) => <Route key={s.id} path={s.id} element={<CollectionManager key={s.id} section={s} />} />)}
         <Route path="kontakty" element={<ContactSettings />} />
+        <Route path="akademie/*" element={<Academy />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </Layout>

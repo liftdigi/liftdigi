@@ -1,4 +1,5 @@
 "use client";
+import { contents } from "../i18n";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin, Loader2, ArrowRight, Check } from "lucide-react";
@@ -46,6 +47,10 @@ export default function ContactPage() {
     const typ = new URLSearchParams(window.location.search).get("typ");
     if (typ === "posilit") setStage(paths[1].tag);
     else if (typ === "start") setStage(paths[0].tag);
+    // /kontakt?sluzba=<slug> (např. z portfolia) předvybere službu
+    const sl = new URLSearchParams(window.location.search).get("sluzba");
+    const i = contents.cs.services.findIndex((x) => x.slug === sl);
+    if (i >= 0 && c.services[i]) setTopics([c.services[i].title]);
   }, []);
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", budget: "", message: "" });
   const [topics, setTopics] = useState<string[]>([]);

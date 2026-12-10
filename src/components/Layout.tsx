@@ -146,12 +146,12 @@ export function CtaPaths() {
 }
 
 /** Krátký závěr podstránek: jeden řádek s výzvou nad patičkou. */
-export function CtaBand() {
+export function CtaBand({ light = false }: { light?: boolean }) {
   const { t, path } = useI18n();
   return (
-    <section className="bg-ink text-white pt-16 sm:pt-20 pb-10">
+    <section className={light ? "bg-sand text-ink py-16 sm:py-20" : "bg-ink text-white pt-16 sm:pt-20 pb-10"}>
       <Container>
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/10">
+        <div className={`flex flex-col md:flex-row md:items-center justify-between gap-6 ${light ? "" : "pb-12 border-b border-white/10"}`}>
           <h2 className="t-h2">{t.cta.bandTitle} <span className="text-ember">{t.cta.bandAccent}</span></h2>
           <Link href={path("contact")} className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-[#e64500] transition-colors duration-300 ease-out">
             {t.cta.ignite} <ArrowUpRight className="w-4 h-4" />
@@ -208,7 +208,7 @@ function Footer({ flush }: { flush: boolean }) {
   );
 }
 
-export function SiteLayout({ children, cta = "short" }: { children: ReactNode; cta?: "full" | "short" | false }) {
+export function SiteLayout({ children, cta = "short" }: { children: ReactNode; cta?: "full" | "short" | "light" | false }) {
   useEffect(() => {
     const { hash } = window.location;
     if (!hash) return;
@@ -221,8 +221,8 @@ export function SiteLayout({ children, cta = "short" }: { children: ReactNode; c
       <Nav />
       <main className="flex-1">{children}</main>
       {cta === "full" && <CtaPaths />}
-      {cta === "short" && <CtaBand />}
-      <Footer flush={!!cta} />
+      {(cta === "short" || cta === "light") && <CtaBand light />}
+      <Footer flush={cta === "full"} />
       <CookieConsent />
     </div>
   );

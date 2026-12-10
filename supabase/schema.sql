@@ -189,3 +189,25 @@ begin
     execute format('create policy %I_admin on %I for all using (is_admin()) with check (is_admin())', t, t);
   end loop;
 end $$;
+
+-- ===================================================================
+-- AKADEMIE: interní návody a tipy (vidí jen správce, obsah NENÍ v repozitáři)
+-- ===================================================================
+create table if not exists guides (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique,
+  title text not null,
+  category text not null,          -- mereni | vyhledavani | socialni-site | reklama | web | obchod
+  kind text not null default 'navod', -- navod (postup) | tipy (co funguje)
+  status text not null default 'koncept', -- overeno (vyzkoušeno u nás) | koncept
+  summary text,
+  body text,                       -- Markdown
+  position int default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+drop trigger if exists guides_touch on guides;
+create trigger guides_touch before update on guides for each row execute function touch_updated_at();
+alter table guides enable row level security;
+drop policy if exists guides_admin on guides;
+create policy guides_admin on guides for all using (is_admin()) with check (is_admin());

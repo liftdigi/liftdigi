@@ -37,7 +37,8 @@ export interface CaseStudy {
     tags: string[];
     facts: { label: string; value: string }[];
     brief: { title: string; text: string };
-    solution: { title: string; points: string[] };
+    /** Co jsme udělali: po službách (slug) a proč; `points` = starší tvar jako seznam */
+    solution: { title: string; points?: string[]; items?: { slug: string; text: string }[] };
     mobile: { title: string; text: string };
     brand: { title: string; text: string };
     social: { title: string; text: string };
@@ -67,7 +68,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     fonts: ["Outfit", "Inter"],
     socialProfile: {
-      handle: "prutok.odpady", bio: ["🚰 Čištění odpadů a kanalizací", "⏰ Nonstop 24/7 · Brno a okolí", "📞 Cena předem do telefonu"], category: "Instalatér",
+      handle: "prutok.odpady", bio: ["🚰 Pavel · čištění odpadů a kanalizací", "⏰ Nonstop 24/7 · Brno a okolí", "📞 Cena předem do telefonu"], category: "Instalatér",
       highlights: [
         { label: "Služby", image: img("hl-sluzby.png") },
         { label: "Před/po", image: img("hl-predpo.png") },
@@ -100,7 +101,7 @@ export const caseStudies: CaseStudy[] = [
       cs: {
         eyebrow: "Ukázkový projekt · Web a značka",
         title: "Průtok: řemeslník, kterému se dá věřit na první pohled",
-        lead: "Firma na čištění odpadů a kanalizací v Brně, která začíná od nuly. Cílem bylo, aby člověk s ucpaným odpadem během pár vteřin poznal, že je na správném místě, firmě věřil a hned zavolal.",
+        lead: "Pavel z Brna se rozhodl postavit na vlastní nohy a založil živnost na čištění odpadů a kanalizací. Navrhli jsme mu značku, web i sociální sítě, aby člověk s ucpaným odpadem během pár vteřin poznal, že je na správném místě, Pavlovi věřil a hned zavolal.",
         tags: ["Web", "Logo a značka", "Brand manuál", "Sociální sítě", "Polep auta"],
         facts: [
           { label: "Obor", value: "Čištění odpadů a kanalizací" },
@@ -110,17 +111,14 @@ export const caseStudies: CaseStudy[] = [
         ],
         brief: {
           title: "Zadání",
-          text: "Malý řemeslník často nemá web vůbec, nebo jen starou stránku, na které zákazník nenajde to hlavní: kdy přijede, kolik to stojí a jestli se mu dá věřit. A zákazník s ucpaným odpadem nemá čas číst.",
+          text: "Pavel z Brna začínal se živností na čištění odpadů jen s telefonem a dodávkou. Neměl web, logo ani firemní profily, a zákazníci ho tak na internetu nenašli. Potřeboval, aby z něj byla firma, kterou si lidé zapamatují a hned jí uvěří.",
         },
         solution: {
           title: "Co jsme udělali",
-          points: [
-            "Logo a vizuální styl, který působí profesionálně a dá se použít všude: web, auto, vizitka, sítě.",
-            "Web s jedním jasným cílem: zavolat. Telefon je vidět všude, na mobilu je tlačítko stále po ruce.",
-            "Místo vymyšlených hvězdiček konkrétní garance: cena předem, úklid po práci, faktura a záruka.",
-            "Užitečné rady „co dělat, než přijedeme“ na samostatné stránce. Budují důvěru a pomáhají ve vyhledávání.",
-            "12 příspěvků (grafika i fotky z práce), stories, profilovka a titulní fotka, připravené ke zveřejnění.",
-            "Polep auta a samolepky ve stejném stylu, aby se firma dala poznat i na ulici.",
+          items: [
+            { slug: "weby-a-e-shopy", text: "Prezentace na internetu je dnes základ a web je její středobod. Funguje jako digitální vizitka: na jednom místě se člověk dozví, co Pavel dělá, kde působí, kolik to stojí a jak ho zastihnout. Soustředili jsme se na přehlednost, důvěryhodnost a jasná tlačítka akce: telefon je vždy na jedno klepnutí, místo vymyšlených hvězdiček konkrétní garance a web je rychlý i na mobilu." },
+            { slug: "design-a-branding", text: "Značka dělá z řemeslníka firmu, kterou si lidé zapamatují a poznají. Pavel jezdí po Brně dodávkou celý den, proto polep: reklama v reálném světě, kterou vidí každý kolem a která nic dalšího nestojí. Soustředili jsme se na zapamatovatelné logo, čitelnost z dálky a jednotné barvy a písma na autě, webu i sítích." },
+            { slug: "socialni-site", text: "Na sítích lidé nejlépe uvidí, jak práce probíhá, a poznají člověka, kterému pouští domů někoho cizího. Krátká videa a fotky z práce budují důvěru víc než jakýkoli text. Soustředili jsme se na tvář firmy a skutečnou práci: profil, stories a 12 příspěvků v jednotném vizuálu, aby profil působil živě od prvního dne." },
           ],
         },
         mobile: { title: "Na počítači, tabletu i mobilu", text: "Většina lidí hledá řemeslníka v telefonu, často v nouzi. Proto krátké texty, velká tlačítka a telefon vždy na jedno klepnutí. Vyzkoušejte si web na všech zařízeních." },
@@ -136,15 +134,15 @@ export const caseStudies: CaseStudy[] = [
             { title: "Měřitelné", text: "U skutečného klienta měříme kliky na telefon a poptávky, abychom věděli, co funguje." },
           ],
         },
-        note: "Průtok je fiktivní firma. Projekt ukazuje, jak bychom postupovali u skutečného klienta.",
+        note: "Průtok i Pavel jsou fiktivní. Projekt ukazuje, jak bychom postupovali u skutečného klienta.",
         ctaTitle: "Chcete podobný web a značku?",
-        ctaDemo: "Prohlédnout demo webu",
+        ctaDemo: "Otevřít web",
         ctaContact: "Chci podobný projekt",
       },
       en: {
         eyebrow: "Showcase project · Website & brand",
         title: "Průtok: a tradesman you can trust at first glance",
-        lead: "A drain and sewer cleaning business in Brno, starting from scratch. The goal: someone with a blocked drain should know within seconds they are in the right place, trust the business and call right away.",
+        lead: "Pavel from Brno decided to go it alone and started his own drain and sewer cleaning business. We designed his brand, website and social media so that someone with a blocked drain knows within seconds they are in the right place, trusts Pavel and calls right away.",
         tags: ["Website", "Logo & brand", "Brand guidelines", "Social media", "Vehicle wrap"],
         facts: [
           { label: "Industry", value: "Drain and sewer cleaning" },
@@ -154,17 +152,14 @@ export const caseStudies: CaseStudy[] = [
         ],
         brief: {
           title: "The brief",
-          text: "Small tradespeople often have no website at all, or an old one where customers can't find the essentials: when will you come, how much will it cost, and can I trust you. And someone with a blocked drain has no time to read.",
+          text: "Pavel from Brno started his drain cleaning business with just a phone and a van. He had no website, logo or business profiles, so customers couldn't find him online. He needed to become a business people remember and trust right away.",
         },
         solution: {
           title: "What we did",
-          points: [
-            "A logo and visual style that looks professional and works everywhere: website, van, business card, social media.",
-            "A website with one clear goal: a call. The phone number is visible everywhere, with a sticky call button on mobile.",
-            "Instead of made-up stars, concrete guarantees: price upfront, cleaning up afterwards, invoice and warranty.",
-            "Helpful “what to do before we arrive” tips on a separate page. They build trust and help with search.",
-            "12 social media posts (graphics and job photos), stories, a profile picture and a cover photo, ready to publish.",
-            "A vehicle wrap and stickers in the same style, so the business is recognisable on the street too.",
+          items: [
+            { slug: "weby-a-e-shopy", text: "Being present online is the basis today, and the website is at its centre. It works as a digital business card: in one place people learn what Pavel does, where he works, what it costs and how to reach him. We focused on clarity, trust and clear calls to action: the phone is always one tap away, concrete guarantees replace made-up star ratings, and the site is fast on mobile." },
+            { slug: "design-a-branding", text: "A brand turns a tradesman into a business people remember and recognise. Pavel drives around Brno in his van all day, so a wrap is advertising in the real world that everyone sees and that costs nothing extra. We focused on a memorable logo, readability from afar and consistent colours and fonts across the van, website and social media." },
+            { slug: "socialni-site", text: "Social media is where people best see how the work is done and get to know the person they let into their home. Short videos and photos from the job build more trust than any text. We focused on the face of the business and real work: a profile, stories and 12 posts with consistent visuals, so it feels alive from day one." },
           ],
         },
         mobile: { title: "On desktop, tablet and mobile", text: "Most people look for a tradesman on their phone, often in an emergency. Hence short copy, big buttons and the phone number always one tap away. Try the website on every device." },
@@ -180,9 +175,9 @@ export const caseStudies: CaseStudy[] = [
             { title: "Measurable", text: "For a real client we track phone taps and enquiries, so we know what works." },
           ],
         },
-        note: "Průtok is a fictional company. The project shows how we would approach a real client.",
+        note: "Průtok and Pavel are fictional. The project shows how we would approach a real client.",
         ctaTitle: "Want a similar website and brand?",
-        ctaDemo: "View the demo website",
+        ctaDemo: "Open website",
         ctaContact: "I want a similar project",
       },
     },
