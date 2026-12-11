@@ -1,4 +1,5 @@
 "use client";
+import { useNudge } from "../lib/useNudge";
 import { ToolIcon } from "../components/ToolIcon";
 import { HeroMark } from "../components/HeroMark";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -10,6 +11,8 @@ import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from ".
 import { SplitReveal } from "../components/fx";
 import { useSite, useI18n } from "../lib/site";
 import { ReferenceCard } from "../components/ReferenceCard";
+import type { Reference } from "../content";
+import { contents } from "../i18n";
 import { ServiceCard } from "../components/ServiceCard";
 
 /** Jednotný nadpis sekce: malý štítek + velký titulek + volitelný doprovodný text. */
@@ -83,6 +86,7 @@ function Hero() {
 function Services() {
   const { c, t, path } = useI18n();
   const track = useRef<HTMLDivElement>(null);
+  useNudge(track);
   const [edge, setEdge] = useState({ start: true, end: false });
   const update = () => {
     const el = track.current;
@@ -242,6 +246,34 @@ function Founder() {
 }
 
 /* 5 ---------- REFERENCE: máte to za sebou? (zobrazí se po doplnění v content.ts) ---------- */
+/** Vybraný projekt přes celou šířku: náhled vlevo, popis a odkaz vpravo. */
+function FeaturedReference({ r }: { r: Reference }) {
+  const { t, path, c, locale } = useI18n();
+  const serviceTitles = (r.services ?? [])
+    .map((slug) => c.services[contents.cs.services.findIndex((s) => s.slug === slug)]?.title)
+    .filter(Boolean) as string[];
+  const href = r.slug ? `${path("portfolio")}/${r.slug}` : r.url;
+  return (
+    <Link href={href ?? path("portfolio")} className="group grid lg:grid-cols-[1.25fr_1fr] rounded-[28px] bg-white border border-ink/10 overflow-hidden hover:border-ink/25 transition-colors">
+      <div className="relative overflow-hidden">
+        <Photo sizes="(min-width: 1024px) 60vw, 100vw" src={r.image} alt={`${r.client}: ${r.title}`} className="w-full h-full min-h-[260px] aspect-[16/10] lg:aspect-auto transition-transform duration-700 group-hover:scale-[1.03]" />
+        <span className={`absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-semibold ${r.kind === "klient" ? "bg-ember text-white" : "bg-white/90 text-ink backdrop-blur"}`}>{r.kind === "klient" ? t.portfolio.client : t.portfolio.demo}</span>
+      </div>
+      <div className="flex flex-col justify-center p-8 sm:p-10">
+        <div className="text-sm font-semibold text-muted">{locale === "en" ? "Featured project" : "Vybraný projekt"}</div>
+        <h3 className="mt-2 t-h2 group-hover:text-ember transition-colors">{r.client}</h3>
+        {serviceTitles.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {serviceTitles.map((st) => <li key={st} className="rounded-full bg-ember/10 text-ember px-3 py-1 text-xs font-semibold">{st}</li>)}
+          </ul>
+        )}
+        <p className="mt-5 text-muted leading-relaxed">{r.text}</p>
+        <span className="mt-7 inline-flex items-center gap-2 font-semibold">{locale === "en" ? "View the project" : "Prohlédnout projekt"} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:rotate-45" /></span>
+      </div>
+    </Link>
+  );
+}
+
 function References() {
   const { references } = useSite();
   const { t, path } = useI18n();
@@ -253,11 +285,16 @@ function References() {
           <SectionHead eyebrow={t.nav.portfolio} title={<>{t.home.refsTitle[0]}<Squiggle>{t.home.refsTitle[1]}</Squiggle></>} />
           <Reveal className="shrink-0"><ButtonLink to={path("portfolio")} variant="outlineDark">{t.home.fullPortfolio}</ButtonLink></Reveal>
         </div>
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {references.slice(0, 3).map((r, i) => (
-            <Reveal key={r.title} delay={i * 0.08}><ReferenceCard r={r} /></Reveal>
-          ))}
-        </div>
+        {references.length < 3 ? (
+          // Zatím jeden či dva projekty: vybraný projekt přes celou šířku (mřížka by působila poloprázdně)
+          <Reveal className="mt-12"><FeaturedReference r={references[0]} /></Reveal>
+        ) : (
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {references.slice(0, 3).map((r, i) => (
+              <Reveal key={r.title} delay={i * 0.08}><ReferenceCard r={r} /></Reveal>
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );
@@ -313,9 +350,7 @@ export default function Home() {
       <Hero />
       <ClientLogos />
       <Services />
-      <WhyUs />
       <Process />
-      <References />
       <Testimonials />
       <Founder />
     </SiteLayout>

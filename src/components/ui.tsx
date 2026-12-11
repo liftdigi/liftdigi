@@ -19,7 +19,9 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 }
 
 export function Eyebrow({ children, light = false, accent = false }: { children: ReactNode; light?: boolean; accent?: boolean }) {
-  return <div className={`font-semibold ${accent ? "text-lg text-ember" : light ? "text-sm text-white/60" : "text-sm text-muted"}`}>{children}</div>;
+  // Popisky sekcí jsou na celém webu oranžové a dobře čitelné (accent/light ponechány kvůli kompatibilitě)
+  void accent; void light;
+  return <div className="text-lg font-semibold text-ember">{children}</div>;
 }
 
 /** Ručně kreslené oranžové podtržení slova. */

@@ -150,8 +150,9 @@ export const caseStudies: CaseStudy[] = [
           intro: "Nedáváme jedno logo a jeden web se slovy „hotovo“. Připravíme několik variant, vybíráme společně a průběžně ukazujeme, jak práce postupuje.",
           steps: [
             { title: "Úvodní schůzka", text: "Co Pavel dělá, kdo jsou jeho zákazníci a co od webu i značky čeká." },
-            { title: "Výběr loga", text: "Připravili jsme **několik návrhů loga** a společně vybrali to, které se Pavlovi líbilo a nejlépe sedí k oboru." },
+            { title: "Návrh značky", text: "Připravili jsme **několik návrhů loga** a společně vybrali to, které se Pavlovi líbilo a nejlépe sedí k oboru. K němu barvy, písma a polep auta." },
             { title: "Návrh webu", text: "Vzhled webu jsme ukázali v **několika variantách**, vybrali společně a pak ladili na živém odkazu podle Pavlových připomínek." },
+            { title: "Příprava sociálních sítí", text: "Založili jsme profily na Instagramu a Facebooku a připravili první příspěvky a stories ve stejném vizuálu jako web." },
             { title: "Spuštění a zaškolení", text: "Web a profily jsme spustili a Pavla zaškolili. Účty patří jemu a s čímkoli mu dál pomáháme." },
           ],
         },
@@ -202,8 +203,9 @@ export const caseStudies: CaseStudy[] = [
           intro: "We don't hand over one logo and one website and call it done. We prepare several options, choose together and show progress along the way.",
           steps: [
             { title: "Kick-off meeting", text: "What Pavel does, who his customers are and what he expects from the website and brand." },
-            { title: "Choosing the logo", text: "We prepared **several logo concepts** and chose together the one Pavel liked and that fits the trade best." },
+            { title: "Brand design", text: "We prepared **several logo concepts** and chose together the one Pavel liked and that fits the trade best. Then colours, fonts and the van wrap." },
             { title: "Website design", text: "We showed the website in **several visual directions**, picked one together and refined it on a live link based on Pavel's feedback." },
+            { title: "Social media setup", text: "We set up Instagram and Facebook profiles and prepared the first posts and stories in the same visual style as the website." },
             { title: "Launch and training", text: "We launched the website and profiles and trained Pavel. The accounts are his, and we keep supporting him with anything he needs." },
           ],
         },

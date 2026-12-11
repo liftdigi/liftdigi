@@ -227,7 +227,7 @@ export const stats = [
 
 export const process = [
   { step: "01", image: "/img/kroky/krok-1.jpg", title: "Úvodní hovor", text: "Probereme cíle a představy. Zdarma a nezávazně." },
-  { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
+  { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh", text: "Dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
   { step: "03", image: "/img/kroky/krok-3.jpg", title: "Realizace", text: "Průběžně ukazujeme výsledky. Poslední slovo máte vy." },
   { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění", text: "Spustíme a dál měříme a ladíme, aby to rostlo." },
 ];

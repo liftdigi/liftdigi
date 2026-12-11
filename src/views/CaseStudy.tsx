@@ -1,7 +1,8 @@
 "use client";
+import { useNudge } from "../lib/useNudge";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowDown, Globe, Search, MapPin, Clock, Navigation, Inbox, Compass, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, Globe, Search, MapPin, Clock, Navigation, Inbox, Compass, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Reveal, Eyebrow, ButtonLink } from "../components/ui";
 import { useI18n } from "../lib/site";
@@ -13,7 +14,7 @@ import { Outfit, Inter } from "next/font/google";
 const outfit = Outfit({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"], display: "swap", preload: false });
 const interFull = Inter({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], display: "swap", preload: false });
 const FONT_FAMILY: Record<string, { family: string; italic: boolean; weights: number[] }> = {
-  Outfit: { family: outfit.style.fontFamily, italic: false, weights: [400, 500, 600, 700, 800] },
+  Outfit: { family: outfit.style.fontFamily, italic: true, weights: [400, 500, 600, 700] },
   Inter: { family: interFull.style.fontFamily, italic: true, weights: [400, 500, 600, 700] },
 };
 const WEIGHT_NAME: Record<number, string> = { 300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold", 900: "Black" };
@@ -25,9 +26,9 @@ function FontSpecimen({ name, index, accent }: { name: string; index: number; ac
   if (!f) return null;
   const en = locale === "en";
   const role = index === 0 ? (en ? "Headings" : "Nadpisy") : (en ? "Body text" : "Text");
-  const sample = index === 0 ? (en ? "Blocked drain?" : "Ucpaný odpad?") : (en ? "Price agreed upfront by phone." : "Cenu řekneme předem do telefonu.");
+  const sample = index === 0 ? (en ? "Blocked drain?" : "Ucpaný odpad?") : (en ? "Price agreed upfront." : "Cena předem do telefonu");
   return (
-    <div className="rounded-3xl bg-white border border-ink/10 p-7 sm:p-9 flex flex-col" style={{ fontFamily: f.family }}>
+    <div className="h-full rounded-3xl bg-white border border-ink/10 p-7 sm:p-9 flex flex-col" style={{ fontFamily: f.family }}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="text-xs font-semibold uppercase tracking-wider text-muted" style={{ fontFamily: "var(--font-inter)" }}>{role}</div>
@@ -37,14 +38,14 @@ function FontSpecimen({ name, index, accent }: { name: string; index: number; ac
       </div>
       <ul className="mt-7 divide-y divide-ink/10 border-t border-ink/10">
         {f.weights.map((w) => (
-          <li key={w} className="flex items-baseline justify-between gap-4 py-2.5">
-            <span className={`${index === 0 ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} truncate`} style={{ fontWeight: w }}>{sample}</span>
+          <li key={w} className="flex h-12 items-center justify-between gap-4">
+            <span className="text-lg sm:text-xl truncate pr-1" style={{ fontWeight: w }}>{sample}</span>
             <span className="shrink-0 text-xs text-muted" style={{ fontFamily: "var(--font-inter)" }}>{WEIGHT_NAME[w]} {w}</span>
           </li>
         ))}
         {f.italic && (
-          <li className="flex items-baseline justify-between gap-4 py-2.5">
-            <span className={`${index === 0 ? "text-xl sm:text-2xl" : "text-lg sm:text-xl"} italic truncate`}>{sample}</span>
+          <li className="flex h-12 items-center justify-between gap-4">
+            <span className="text-lg sm:text-xl italic truncate pr-1">{sample}</span>
             <span className="shrink-0 text-xs text-muted" style={{ fontFamily: "var(--font-inter)" }}>{en ? "Italic" : "Kurzíva"}</span>
           </li>
         )}
@@ -507,6 +508,48 @@ function MerchSet({ cs }: { cs: CaseStudy }) {
   );
 }
 
+
+/** Kroky spolupráce jako vodorovný pás (stejný jako služby na úvodní stránce) s časovou osou pod kartami. */
+function ProcessCarousel({ steps }: { steps: { title: string; text: string }[] }) {
+  const { t } = useI18n();
+  const track = useRef<HTMLOListElement>(null);
+  useNudge(track);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(() => { update(); window.addEventListener("resize", update); return () => window.removeEventListener("resize", update); }, []);
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>("[data-card]");
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: "smooth" });
+  };
+  const arrow = "absolute top-[40%] -translate-y-1/2 z-10 hidden sm:flex w-12 h-12 rounded-full bg-white border border-ink/15 shadow-[0_6px_20px_-6px_rgba(11,11,12,0.25)] items-center justify-center text-ink transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink disabled:bg-paper disabled:text-ink/25 disabled:border-ink/10 disabled:shadow-none disabled:cursor-default disabled:hover:bg-paper disabled:hover:text-ink/25";
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => scroll(-1)} disabled={edge.start} aria-label={t.home.prev} className={`${arrow} left-0 -translate-x-1/2`}><ArrowLeft className="w-5 h-5" /></button>
+      <button type="button" onClick={() => scroll(1)} disabled={edge.end} aria-label={t.home.next} className={`${arrow} right-0 translate-x-1/2`}><ArrowRight className="w-5 h-5" /></button>
+      <ol ref={track} onScroll={update} className="mt-6 pt-2 pb-2 flex gap-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {steps.map((st, i) => (
+          <li key={st.title} data-card className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3.25)] flex flex-col">
+            <div className="flex-1 rounded-3xl bg-white border border-ink/10 p-6 sm:p-7 flex flex-col">
+              <span className="font-display text-xl font-bold">{st.title}</span>
+              <span className="mt-2 text-[15px] leading-relaxed text-muted flex-1">{st.text.split("**").map((part, k) => k % 2 ? <strong key={k} className="font-semibold text-ink">{part}</strong> : part)}</span>
+            </div>
+            {/* časová osa: úsek čáry jde i přes mezeru k další kartě */}
+            <div className="relative mt-4 h-10">
+              <span aria-hidden className={`absolute top-1/2 h-0.5 -translate-y-1/2 bg-ember/50 ${i === 0 ? "left-1/2" : "left-0"} ${i === steps.length - 1 ? "right-1/2" : "-right-5"}`} />
+              <span className="relative z-10 mx-auto grid w-10 h-10 place-items-center rounded-full bg-paper border-2 border-ember font-display text-sm font-bold text-ember">{i + 1}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /** Služby, které klient dostal: názvy a tlačítka (stejné u všech projektů). */
 const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string] }> = {
   "weby-a-e-shopy": { cs: ["Webová stránka", "Chci webovou stránku"], en: ["Website", "I want a website"] },
@@ -580,14 +623,14 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
 
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
             <Reveal>
-              <Eyebrow accent>{t.brief.title}</Eyebrow>
+              <Eyebrow>{t.brief.title}</Eyebrow>
               <p className="mt-2 t-h3 font-medium leading-snug">{t.brief.text}</p>
               {cs.kind !== "klient" && (
                 <p className="mt-5 text-sm text-muted">{t.note}</p>
               )}
             </Reveal>
             <Reveal delay={0.08}>
-              <Eyebrow accent>{t.solution.title}</Eyebrow>
+              <Eyebrow>{t.solution.title}</Eyebrow>
               {t.solution.items ? (
                 <ol className="mt-0 divide-y divide-ink/10">
                   {t.solution.items.map((it, i) => (
@@ -615,23 +658,9 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
           {t.process && (
             <div className="mt-20 sm:mt-24">
               <Reveal className="max-w-2xl">
-                <Eyebrow accent>{t.process.title}</Eyebrow>
+                <Eyebrow>{t.process.title}</Eyebrow>
               </Reveal>
-              <ol className="relative mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {/* spojovací čára: kroky na sebe navazují */}
-                <span aria-hidden className="hidden lg:block absolute left-[12.5%] right-[12.5%] bottom-5 h-0.5 bg-gradient-to-r from-ember/60 via-ember/40 to-ember/60" />
-                {t.process.steps.map((st, i) => (
-                  <Reveal key={st.title} delay={i * 0.06} className="h-full">
-                    <li className="h-full flex flex-col">
-                      <span className="flex-1 rounded-3xl bg-white border border-ink/10 p-6 flex flex-col">
-                      <span className="font-display text-xl font-bold">{st.title}</span>
-                      <span className="mt-2 text-[15px] leading-relaxed text-muted flex-1">{st.text.split("**").map((part, k) => k % 2 ? <strong key={k} className="font-semibold text-ink">{part}</strong> : part)}</span>
-                      </span>
-                      <span className="relative z-10 mt-4 mx-auto grid w-10 h-10 place-items-center rounded-full bg-paper border-2 border-ember font-display text-sm font-bold text-ember">{i + 1}</span>
-                    </li>
-                  </Reveal>
-                ))}
-              </ol>
+              <ProcessCarousel steps={t.process.steps} />
             </div>
           )}
         </Container>
@@ -642,7 +671,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         <Container>{head("design-a-branding")}</Container>
         <Container className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
-            <Eyebrow accent>{t.brand.title}</Eyebrow>
+            <Eyebrow>{t.brand.title}</Eyebrow>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.brand.text}</p>
             {t.brand.slogan && (
               <div className="mt-8 rounded-2xl p-6 bg-white ring-1 ring-ink/10">
@@ -674,13 +703,13 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         {cs.fonts.some((n) => FONT_FAMILY[n]) && (
           <Container className="mt-16 sm:mt-20">
             <Reveal>
-              <Eyebrow accent>{locale === "en" ? "Typography" : "Písma"}</Eyebrow>
+              <Eyebrow>{locale === "en" ? "Typography" : "Písma"}</Eyebrow>
               <p className="mt-2 text-[15px] leading-relaxed text-muted max-w-2xl">{locale === "en"
                 ? "A distinctive font for headings, a highly readable one for text. Both with full Czech diacritics and enough weights for the website, car wrap and social posts."
                 : "Výrazné písmo na nadpisy a dobře čitelné na text. Obě s plnou českou diakritikou a dostatkem řezů pro web, polep auta i příspěvky na sítě."}</p>
             </Reveal>
             <div className="mt-10 grid lg:grid-cols-2 gap-5">
-              {cs.fonts.map((n, i) => <Reveal key={n} delay={i * 0.08}><FontSpecimen name={n} index={i} accent={cs.colors[1]?.hex ?? "#0B0B0C"} /></Reveal>)}
+              {cs.fonts.map((n, i) => <Reveal key={n} delay={i * 0.08} className="h-full"><FontSpecimen name={n} index={i} accent={cs.colors[1]?.hex ?? "#0B0B0C"} /></Reveal>)}
             </div>
           </Container>
         )}
@@ -690,7 +719,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       <section className="pb-20 sm:pb-28">
         <Container>
           <Reveal className="max-w-2xl">
-            <Eyebrow accent>{t.print.title}</Eyebrow>
+            <Eyebrow>{t.print.title}</Eyebrow>
           </Reveal>
           {/* Vizualizace v reálu: fotky vedle sebe, kliknutím se zvětší */}
           <h3 className="mt-4 font-display text-xl font-bold">{locale === "en" ? "Vehicle wrap" : "Polep auta"} <span className="ml-1 font-sans text-sm font-normal text-muted">{locale === "en" ? "visualisation (mockup)" : "vizualizace (mockup)"}</span></h3>
@@ -847,21 +876,6 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
         </Container>
       </section>
 
-      {/* Jak jsme přemýšleli */}
-      <section className="py-20 sm:py-28 bg-ink text-white">
-        <Container>
-          <Reveal><h2 className="t-h2">{t.values.title}</h2></Reveal>
-          <ol className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {t.values.items.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.06}>
-                <div className="font-display text-4xl font-bold text-ember">0{i + 1}</div>
-                <h3 className="mt-3 t-h4">{v.title}</h3>
-                <p className="mt-2 text-white/70 leading-relaxed">{v.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
 
     </SiteLayout>
   );
