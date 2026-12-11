@@ -87,10 +87,13 @@ function DevicePreview({ devices, name, light }: { devices: { desktop: string; t
   return (
     <div>
       <div className="flex flex-col items-center gap-3">
-        <div role="tablist" className={`inline-flex gap-1 rounded-full p-1 ${light ? "bg-white/10" : "bg-ink/5"}`}>
+        <div role="tablist" className={`relative grid grid-cols-3 rounded-full p-1 ${light ? "bg-white/10 ring-1 ring-white/15" : "bg-ink/5"}`}>
+          {/* posuvné „tlačítko“ pod vybranou volbou, stejně jako u přepínače Google / Seznam */}
+          <span aria-hidden className={`absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-full shadow transition-transform duration-300 ease-out ${light ? "bg-white" : "bg-ink"}`}
+            style={{ transform: `translateX(${tabs.findIndex((x) => x.id === d) * 100}%)` }} />
           {tabs.map(({ id, Icon }) => (
             <button key={id} role="tab" aria-selected={d === id} onClick={() => setD(id)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${d === id ? (light ? "bg-white text-ink" : "bg-ink text-white") : (light ? "text-white/70 hover:text-white" : "text-ink/60 hover:text-ink")}`}>
+              className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${d === id ? (light ? "text-ink" : "text-white") : (light ? "text-white/70 hover:text-white" : "text-ink/60 hover:text-ink")}`}>
               <Icon className="w-4 h-4" />{L[id]}
             </button>
           ))}
@@ -512,21 +515,16 @@ const SERVICE_BLOCK: Record<string, { cs: [string, string]; en: [string, string]
 };
 
 function ServiceHeader({ slug, n, text }: { slug: string; n: number; total: number; text?: string }) {
-  const { locale, path, servicePath } = useI18n();
+  const { locale, servicePath } = useI18n();
   const b = SERVICE_BLOCK[slug]?.[locale];
   if (!b) return null;
   const en = locale === "en";
   return (
     <div id={`sluzba-${slug}`} className="scroll-mt-28">
-    <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-ink/15 pt-8 mb-12 sm:mb-14">
-      <div>
-        <h2 className="t-h2 flex items-baseline gap-3"><span className="text-ink/15">#{n}</span>{b[0]}</h2>
-        {text && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{text}</p>}
-      </div>
-      <div className="flex flex-wrap gap-3">
-        <ButtonLink to={`${path("contact")}?sluzba=${slug}`} variant="dark">{b[1]}</ButtonLink>
-        <ButtonLink to={servicePath(slug)} variant="outlineDark">{en ? "Service details" : "Detail služby"}</ButtonLink>
-      </div>
+    <Reveal className="border-t border-ink/15 pt-8 mb-12 sm:mb-14">
+      <h2 className="t-h2 flex items-baseline gap-3"><span className="text-ink/15">#{n}</span>{b[0]}</h2>
+      {text && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{text}</p>}
+      <a href={servicePath(slug)} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-ink/70 hover:text-ember transition-colors">{en ? "What the service includes" : "Co obsahuje služba"} <ArrowRight className="w-4 h-4" /></a>
     </Reveal>
     </div>
   );
