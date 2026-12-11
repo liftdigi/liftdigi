@@ -16,7 +16,7 @@ export function AboutPage() {
         text={`Digitální agentura z Brna. Weby, sítě, reklama, design i data pro firmy z celé ČR.`}
       />
 
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-16">
         <Container className="grid lg:grid-cols-[1fr_1.3fr] gap-14 items-center">
           <Reveal className="relative">
             <div className="rounded-[28px] bg-sand aspect-[4/5] flex items-center justify-center">
@@ -33,7 +33,7 @@ export function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24 bg-white border-y border-ink/10">
+      <section className="py-14 sm:py-16 bg-white border-y border-ink/10">
         <Container>
           <Reveal>
             <Eyebrow>Na čem nám záleží</Eyebrow>
@@ -51,7 +51,7 @@ export function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-16">
         <Container className="grid lg:grid-cols-[1fr_1.3fr] gap-12">
           <Reveal>
             <Eyebrow>Příběh loga</Eyebrow>

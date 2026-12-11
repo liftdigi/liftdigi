@@ -7,7 +7,7 @@ import { useI18n } from "../lib/site";
 
 /** Karta služby: fotka (nebo ikona), název, popis. S `details` navíc výčet, co služba obsahuje.
  *  Hover: karta se jemně nadzvedne a „zahřeje“ (teplejší pozadí), ikona se rozhoupe. */
-export function ServiceCard({ s, details = false }: { s: Service; details?: boolean }) {
+export function ServiceCard({ s, details = false, compact = false }: { s: Service; details?: boolean; compact?: boolean }) {
   const { t, servicePath } = useI18n();
   return (
     <Link href={servicePath(s.slug)} className="group block h-full rounded-3xl">
@@ -23,8 +23,8 @@ export function ServiceCard({ s, details = false }: { s: Service; details?: bool
           }
         />
       </div>
-      <div className="flex flex-col flex-1 p-6 sm:p-7">
-        <h3 className="t-h3 transition-colors duration-300 group-hover:text-ember">{s.title}</h3>
+      <div className={`flex flex-col flex-1 ${compact ? "p-5" : "p-6 sm:p-7"}`}>
+        <h3 className={`${compact ? "font-display font-bold text-xl leading-tight" : "t-h3"} transition-colors duration-300 group-hover:text-ember`}>{s.title}</h3>
         {details ? (
           <ul className="mt-4 space-y-2 text-[15px]">
             {s.deliverables.map((d) => (
@@ -32,9 +32,9 @@ export function ServiceCard({ s, details = false }: { s: Service; details?: bool
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-muted leading-relaxed">{s.short}</p>
+          <p className={`mt-2 text-muted leading-relaxed ${compact ? "text-[15px]" : ""}`}>{s.short}</p>
         )}
-        <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ember">
+        <span className={`mt-auto ${compact ? "pt-4" : "pt-6"} inline-flex items-center gap-1.5 text-sm font-semibold text-ember`}>
           {t.card.more} <ArrowRight className="w-4 h-4 transition-[translate] duration-300 group-hover:translate-x-1.5" />
         </span>
       </div>

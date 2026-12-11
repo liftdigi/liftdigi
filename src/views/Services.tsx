@@ -15,10 +15,10 @@ export function ServicesPage() {
         title={<>{t.services.title[0]}<Squiggle>{t.services.title[1]}</Squiggle></>}
         text={t.services.text}
       />
-      <section className="py-16 sm:py-24 bg-white">
-        <Container className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <section className="py-14 sm:py-16 bg-white">
+        <Container className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {c.services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.06}><ServiceCard s={s} details /></Reveal>
+            <Reveal key={s.slug} delay={(i % 4) * 0.06}><ServiceCard s={s} details compact /></Reveal>
           ))}
         </Container>
       </section>
@@ -43,7 +43,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         </div>
       </PageHero>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-16">
         <Container className="grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
           <Reveal>
             <Photo
@@ -69,7 +69,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24 bg-white border-y border-ink/10">
+      <section className="py-14 sm:py-16 bg-white border-y border-ink/10">
         <Container className="grid md:grid-cols-2 gap-5">
           <Reveal className="rounded-3xl bg-paper p-8 sm:p-10">
             <Eyebrow>{t.services.result}</Eyebrow>
@@ -90,7 +90,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-14 sm:py-16">
         <Container>
           <h2 className="t-h3">{t.services.others}</h2>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">

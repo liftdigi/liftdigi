@@ -25,7 +25,7 @@ export default function ReferencesPage() {
         title={<>{t.home.refsTitle[0]}<Squiggle>{t.home.refsTitle[1]}</Squiggle></>}
         text={t.portfolio.text}
       />
-      <section className="py-16 sm:py-24 bg-white">
+      <section className="py-14 sm:py-16 bg-white">
         <Container>
           {references.length > 0 && used.length > 0 && (
             <div role="group" aria-label={t.portfolio.filterLabel} className="mb-10 flex flex-wrap gap-2">
@@ -40,7 +40,7 @@ export default function ReferencesPage() {
             </div>
           )}
           {references.length > 0 ? (
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {shown.map((r, i) => (
                 <Reveal key={r.title} delay={(i % 2) * 0.08}><ReferenceCard r={r} /></Reveal>
               ))}

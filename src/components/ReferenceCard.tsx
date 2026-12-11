@@ -24,7 +24,7 @@ export function ReferenceCard({ r }: { r: Reference }) {
         </span>
       </div>
       <div className="flex flex-col flex-1 p-7">
-        <h3 className="t-h3 group-hover:text-ember transition-colors">{r.client}</h3>
+        <h3 className="font-display text-xl font-bold group-hover:text-ember transition-colors">{r.client}</h3>
         {serviceTitles.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {serviceTitles.map((st) => <li key={st} className="rounded-full bg-ember/10 text-ember px-3 py-1 text-xs font-semibold">{st}</li>)}

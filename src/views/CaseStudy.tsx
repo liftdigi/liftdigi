@@ -2,7 +2,7 @@
 import { useNudge } from "../lib/useNudge";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, Globe, Search, MapPin, Clock, Navigation, Inbox, Compass, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
+import { MessagesSquare, PenTool, Hammer, Rocket, ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, Globe, Search, MapPin, Clock, Navigation, Inbox, Compass, Check, MousePointerClick, Monitor, Tablet, Smartphone, MoveVertical, MoreHorizontal, Grid3X3, Clapperboard, UserSquare, Phone as PhoneIcon, MessageCircle, X, ChevronLeft, ChevronRight, Layers, Maximize2 } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Reveal, Eyebrow, ButtonLink } from "../components/ui";
 import { useI18n } from "../lib/site";
@@ -527,14 +527,17 @@ function ProcessCarousel({ steps }: { steps: { title: string; text: string }[] }
     if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: "smooth" });
   };
   const arrow = "absolute top-[40%] -translate-y-1/2 z-10 hidden sm:flex w-12 h-12 rounded-full bg-white border border-ink/15 shadow-[0_6px_20px_-6px_rgba(11,11,12,0.25)] items-center justify-center text-ink transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink disabled:bg-paper disabled:text-ink/25 disabled:border-ink/10 disabled:shadow-none disabled:cursor-default disabled:hover:bg-paper disabled:hover:text-ink/25";
+  // Tři a méně kroků se vejdou vedle sebe: bez posouvání a šipek
+  const few = steps.length <= 4;
   return (
     <div className="relative">
-      <button type="button" onClick={() => scroll(-1)} disabled={edge.start} aria-label={t.home.prev} className={`${arrow} left-0 -translate-x-1/2`}><ArrowLeft className="w-5 h-5" /></button>
-      <button type="button" onClick={() => scroll(1)} disabled={edge.end} aria-label={t.home.next} className={`${arrow} right-0 translate-x-1/2`}><ArrowRight className="w-5 h-5" /></button>
+      {!few && <button type="button" onClick={() => scroll(-1)} disabled={edge.start} aria-label={t.home.prev} className={`${arrow} left-0 -translate-x-1/2`}><ArrowLeft className="w-5 h-5" /></button>}
+      {!few && <button type="button" onClick={() => scroll(1)} disabled={edge.end} aria-label={t.home.next} className={`${arrow} right-0 translate-x-1/2`}><ArrowRight className="w-5 h-5" /></button>}
       <ol ref={track} onScroll={update} className="mt-6 pt-2 pb-2 flex gap-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {steps.map((st, i) => (
-          <li key={st.title} data-card className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3.25)] flex flex-col">
+          <li key={st.title} data-card className={`snap-start shrink-0 flex flex-col ${few ? (steps.length === 4 ? "w-[82%] sm:w-[46%] lg:w-[calc((100%-3.75rem)/4)]" : "w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3)]") : "w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3.25)]"}`}>
             <div className="flex-1 rounded-3xl bg-white border border-ink/10 p-6 sm:p-7 flex flex-col">
+              {(() => { const I = (steps.length === 4 ? [MessagesSquare, PenTool, Hammer, Rocket] : steps.length === 3 ? [MessagesSquare, PenTool, Rocket] : [])[i]; return I ? <span className="mb-4 grid w-11 h-11 place-items-center rounded-2xl bg-ember/10 text-ember"><I className="w-5 h-5" /></span> : null; })()}
               <span className="font-display text-xl font-bold">{st.title}</span>
               <span className="mt-2 text-[15px] leading-relaxed text-muted flex-1">{st.text.split("**").map((part, k) => k % 2 ? <strong key={k} className="font-semibold text-ink">{part}</strong> : part)}</span>
             </div>
@@ -591,7 +594,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="absolute inset-0 bg-grid pointer-events-none" />
         <div className="absolute -top-56 -right-40 w-[640px] h-[640px] glow [--a:.20] pointer-events-none" />
-        <Container className="relative pt-32 sm:pt-40 pb-16 sm:pb-20">
+        <Container className="relative pt-32 sm:pt-40 pb-14 sm:pb-16">
           <div className="hero-in grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
             <div>
               <a href={path("portfolio")} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-sm text-white/85 hover:bg-white/20">← Portfolio</a>
@@ -618,7 +621,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Fakta + zadání + řešení; šipka na předělu vede z úvodu k obsahu */}
-      <section id="zadani" className="relative pt-12 sm:pt-16 pb-20 sm:pb-28 scroll-mt-20">
+      <section id="zadani" className="relative py-14 sm:py-16 scroll-mt-20">
         <Container>
 
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
@@ -667,7 +670,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Služba: branding (logo a barvy, písma, doplňky) */}
-      <section className="pt-4 pb-16 sm:pb-20">
+      <section className="pt-2 pb-14 sm:pb-16">
         <Container>{head("design-a-branding")}</Container>
         <Container className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
@@ -716,7 +719,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Doplňky značky: polep auta, samolepky */}
-      <section className="pb-20 sm:pb-28">
+      <section className="pb-14 sm:pb-16">
         <Container>
           <Reveal className="max-w-2xl">
             <Eyebrow>{t.print.title}</Eyebrow>
@@ -762,7 +765,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Služba: web (náhled na zařízeních) */}
-      <section className="pb-20 sm:pb-28">
+      <section className="pb-14 sm:pb-16">
         <Container>
           {head("weby-a-e-shopy")}
           <div className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] px-5 py-14 sm:p-14 lg:p-20" style={{ background: deep }}>
@@ -811,7 +814,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       </section>
 
       {/* Služba: sociální sítě (profil na Instagramu, stories, příspěvky) */}
-      <section className="pt-4 pb-20 sm:pb-28">
+      <section className="pt-2 pb-14 sm:pb-16">
         <Container>
           {head("socialni-site")}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-10 items-center">

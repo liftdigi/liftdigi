@@ -77,8 +77,8 @@ const cs = {
     next: "Co bude dál",
     steps: [
       { title: "Do 24 hodin se ozveme", text: "E-mailem nebo telefonem, jak vám to vyhovuje." },
-      { title: "Krátký online hovor", text: "Zdarma a nezávazně. Ujasníme si cíle a možnosti." },
-      { title: "Návrh na míru a pevná cena", text: "Dostanete plán šitý na vaše potřeby, termín a cenu." },
+      { title: "Úvodní hovor", text: "Zdarma a nezávazně. Ujasníme si cíle a možnosti." },
+      { title: "Návrh na míru", text: "Dostanete plán šitý na vaše potřeby, termín a cenu." },
     ],
     doneTitle: "Máme to!",
     doneText: "Díky za zprávu. Ozveme se do 24 hodin na",
@@ -204,8 +204,8 @@ const en: Strings = {
     next: "What happens next",
     steps: [
       { title: "We'll reply within 24 hours", text: "By email or phone, whichever suits you." },
-      { title: "A short online call", text: "Free and with no obligation. We'll clarify your goals and options." },
-      { title: "A tailored proposal and fixed price", text: "You get a plan built around your needs, a timeline and a price." },
+      { title: "Intro call", text: "Free and with no obligation. We'll clarify your goals and options." },
+      { title: "Tailored proposal", text: "You get a plan built around your needs, a timeline and a price." },
     ],
     doneTitle: "Got it!",
     doneText: "Thanks for your message. We'll get back to you within 24 hours at",

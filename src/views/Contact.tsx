@@ -93,7 +93,7 @@ export default function ContactPage() {
   return (
     <SiteLayout cta={false}>
       <PageHero eyebrow={t.eyebrow} title={<>{t.title[0]}<Squiggle>{t.title[1]}</Squiggle>{t.title[2]}</>} text={t.text} />
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-16">
         <Container className="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
           {/* LEVÝ SLOUPEC */}
           <div className="hero-in lg:sticky lg:top-28">
@@ -119,7 +119,7 @@ export default function ContactPage() {
               <ol className="mt-5 space-y-5">
                 {t.steps.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
-                    <span className="w-7 h-7 shrink-0 rounded-full bg-ink text-white text-sm font-semibold flex items-center justify-center">{i + 1}</span>
+                    <span className="w-8 h-8 shrink-0 rounded-full bg-paper border-2 border-ember text-ember font-display text-sm font-bold flex items-center justify-center">{i + 1}</span>
                     <span><span className="block font-semibold">{s.title}</span><span className="text-muted text-[15px]">{s.text}</span></span>
                   </li>
                 ))}

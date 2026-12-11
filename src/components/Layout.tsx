@@ -109,7 +109,7 @@ function Nav() {
 export function CtaPaths() {
   const { c, t, path } = useI18n();
   return (
-    <section className="relative overflow-hidden bg-ink text-white pt-20 sm:pt-28 pb-16 sm:pb-20">
+    <section className="relative overflow-hidden bg-ink text-white pt-16 sm:pt-20 pb-12 sm:pb-16">
       <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"><div className="absolute inset-0 bg-grid" /></div>
       <div className="absolute -top-40 -right-40 w-[700px] h-[600px] glow [--a:.20] pointer-events-none" />
       <Container className="relative">
@@ -117,16 +117,16 @@ export function CtaPaths() {
           <Eyebrow light>{t.cta.pathsEyebrow}</Eyebrow>
           <h2 className="mt-3 t-h2">{t.cta.pathsTitle}</h2>
         </Reveal>
-        <div className="mt-10 grid md:grid-cols-2 gap-5">
+        <div className="mt-8 grid md:grid-cols-2 gap-5">
           {c.paths.map((p, i) => {
             const fire = i === 0;
             return (
               <Reveal key={p.tag} delay={i * 0.08}>
-                <div className={`flex flex-col h-full rounded-[28px] p-8 sm:p-10 text-ink ${fire ? "bg-sand" : "bg-white"}`}>
+                <div className={`flex flex-col h-full rounded-[28px] p-6 sm:p-8 text-ink ${fire ? "bg-sand" : "bg-white"}`}>
                   <span className={`self-start rounded-full px-3.5 py-1 text-sm font-semibold ${fire ? "bg-ember/10 text-ember" : "bg-ink/5"}`}>{p.tag}</span>
-                  <h3 className="mt-7 t-h3 sm:text-4xl">{p.title}</h3>
-                  <p className="mt-3 t-lead flex-1 text-muted">{p.text}</p>
-                  <Link href={`${path("contact")}?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors duration-300 ease-out ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
+                  <h3 className="mt-5 t-h3">{p.title}</h3>
+                  <p className="mt-2 flex-1 text-muted leading-relaxed">{p.text}</p>
+                  <Link href={`${path("contact")}?typ=${fire ? "start" : "posilit"}`} className={`mt-6 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors duration-300 ease-out ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
                     {p.cta} <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -134,7 +134,7 @@ export function CtaPaths() {
             );
           })}
         </div>
-        <p className="mt-10 text-center text-white/60">
+        <p className="mt-8 text-center text-white/60">
           {t.cta.unsure}{" "}
           <Link href={path("contact")} className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
             {t.cta.writeUs} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

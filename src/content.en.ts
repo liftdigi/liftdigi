@@ -186,7 +186,7 @@ export const process = [
   { step: "01", image: "/img/kroky/krok-1.jpg", title: "Intro call", text: "We talk through your goals and ideas. Free and with no obligation." },
   { step: "02", image: "/img/kroky/krok-2.jpg", title: "Proposal", text: "You get a plan tailored to your needs, a timeline and a fixed price." },
   { step: "03", image: "/img/kroky/krok-3.jpg", title: "Delivery", text: "We show progress along the way. You have the final say." },
-  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Launch", text: "We launch, then keep measuring and fine-tuning so it keeps growing." },
+  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Launch and training", text: "We launch, then keep measuring and fine-tuning so it keeps growing." },
 ];
 
 export const values: { icon: IconName; title: string; text: string }[] = [

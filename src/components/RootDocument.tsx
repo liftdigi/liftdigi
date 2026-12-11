@@ -94,7 +94,8 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
   return (
     <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${grotesk.variable} ${caveat.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
+        {/* Na serveru běžný skript, v prohlížeči text/plain: React jinak varuje, že skripty v komponentách se při vykreslení v prohlížeči nespouští (postup podle dokumentace Next.js) */}
+        <script type={typeof window === "undefined" ? "text/javascript" : "text/plain"} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)) }} />

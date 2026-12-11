@@ -5,7 +5,7 @@ import { HeroMark } from "../components/HeroMark";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ArrowLeft, ArrowRight, UserRound, Quote } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
 import { SplitReveal } from "../components/fx";
@@ -102,7 +102,7 @@ function Services() {
   };
   const arrow = "absolute top-1/2 -translate-y-1/2 z-10 hidden sm:flex w-12 h-12 rounded-full bg-white border border-ink/15 shadow-[0_6px_20px_-6px_rgba(11,11,12,0.25)] items-center justify-center text-ink transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink disabled:bg-paper disabled:text-ink/25 disabled:border-ink/10 disabled:shadow-none disabled:cursor-default disabled:hover:bg-paper disabled:hover:text-ink/25";
   return (
-    <section id="co-delame" className="relative pt-14 sm:pt-20 pb-20 sm:pb-28 bg-white border-b border-ink/10 scroll-mt-16">
+    <section id="co-delame" className="relative py-14 sm:py-16 bg-white border-b border-ink/10 scroll-mt-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHead eyebrow={t.home.whatWeDo} title={t.home.servicesTitle} text={t.home.servicesText} />
@@ -120,8 +120,8 @@ function Services() {
           className="mt-12 pt-2 pb-6 flex gap-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {c.services.map((s) => (
-            <div key={s.slug} data-card className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3.25)]">
-              <ServiceCard s={s} />
+            <div key={s.slug} data-card className="snap-start shrink-0 w-[78%] sm:w-[44%] lg:w-[calc((100%-3.75rem)/4)]">
+              <ServiceCard s={s} compact />
             </div>
           ))}
         </div>
@@ -140,7 +140,7 @@ function ToolsMarquee() {
   const rows = [all.slice(0, half), all.slice(half)];
   return (
     <div className="mt-14 pt-10 border-t border-ink/10">
-      <div className="text-sm font-semibold">{t.home.workWith}</div>
+      <Eyebrow>{t.home.workWith}</Eyebrow>
       <div className="mt-6 space-y-3 overflow-hidden md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {rows.map((row, r) => (
           <div key={r} className="group/row flex w-max">
@@ -168,7 +168,7 @@ function WhyUs() {
   const { c, t, path } = useI18n();
   const [a, b, end] = t.home.whyTitle;
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHead eyebrow={t.home.whyEyebrow} title={<>{a}<Squiggle>{b}</Squiggle>{end}</>} />
@@ -190,21 +190,23 @@ function WhyUs() {
 
 /* 4 ---------- POSTUP: jak to bude vypadat? ---------- */
 function Process() {
-  const { c, t } = useI18n();
+  const { c, t, path } = useI18n();
   return (
-    <section id="jak-pracuji" className="py-20 sm:py-28 bg-white border-y border-ink/10 scroll-mt-20">
+    <section id="jak-pracuji" className="py-14 sm:py-16 scroll-mt-20">
       <Container>
-        <SectionHead eyebrow={t.home.processEyebrow} title={t.home.processTitle} />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHead eyebrow={t.home.processEyebrow} title={t.home.processTitle} />
+          <Reveal className="shrink-0"><ButtonLink to={path("portfolio")} variant="outlineDark">{t.home.viewPortfolio}</ButtonLink></Reveal>
+        </div>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           {c.process.map((p, i) => (
             <Reveal key={p.step} delay={i * 0.06} className="group/step">
               <div className="mb-8 aspect-[4/3] rounded-3xl overflow-hidden bg-sand">
                 <Photo src={p.image} alt={p.title} className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/step:scale-[1.04]" />
               </div>
-              <div className="relative pt-8 border-t border-ink/15">
-                <span className="absolute -top-[7px] left-0 w-3.5 h-3.5 rounded-full bg-ember" />
-                <div className="t-step">{p.step}</div>
-                <h3 className="mt-2 t-h3">{p.title}</h3>
+              <div className="relative pt-8 border-t-2 border-ember/40">
+                <span className="absolute -top-[21px] left-0 grid w-10 h-10 place-items-center rounded-full bg-paper border-2 border-ember font-display text-sm font-bold text-ember">{i + 1}</span>
+                <h3 className="mt-3 font-display text-xl font-bold">{p.title}</h3>
                 <p className="mt-2 text-muted leading-relaxed">{p.text}</p>
               </div>
             </Reveal>
@@ -218,28 +220,34 @@ function Process() {
 /* 4b ---------- ZAKLADATEL: kdo za tím stojí? (ikonka, dokud nebude skutečná fotka) ---------- */
 function Founder() {
   const { t } = useI18n();
+  // Fotku zakladatele stačí nahrát do public/img/zakladatel.jpg (na výšku, ideálně 800×1000). Do té doby se ukáže iniciály.
+  const placeholder = (
+    <div className="w-full h-full grid place-items-center bg-gradient-to-br from-ink to-ink-3">
+      <span className="font-display text-5xl font-bold text-white/90">FM</span>
+    </div>
+  );
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-16 bg-white border-t border-ink/10">
       <Container>
-        <Reveal className="max-w-5xl">
-          <Eyebrow>{t.home.founderEyebrow}</Eyebrow>
-          <div className="relative mt-3">
-            <blockquote className="relative font-display font-bold text-[clamp(1.7rem,3.6vw,2.9rem)] leading-[1.12] tracking-[-0.035em] text-ink">
-              <Quote aria-hidden className="inline-block align-top w-10 h-10 sm:w-14 sm:h-14 text-ember/20 fill-ember/20 mr-1 rotate-180" strokeWidth={0} />
+        <div className="max-w-5xl mx-auto flex flex-col-reverse sm:flex-row items-center gap-8 sm:gap-12">
+          <Reveal className="flex-1">
+            <Eyebrow>{t.home.founderEyebrow}</Eyebrow>
+            <blockquote className="relative mt-3 font-display font-semibold text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.25] tracking-[-0.02em] text-ink">
+              <Quote aria-hidden className="inline-block align-top w-8 h-8 sm:w-10 sm:h-10 text-ember/20 fill-ember/20 mr-1 rotate-180" strokeWidth={0} />
               {t.home.founderQuote}
-              <Quote aria-hidden className="inline-block align-top w-10 h-10 sm:w-14 sm:h-14 text-ember/20 fill-ember/20 ml-1" strokeWidth={0} />
+              <Quote aria-hidden className="inline-block align-top w-8 h-8 sm:w-10 sm:h-10 text-ember/20 fill-ember/20 ml-1" strokeWidth={0} />
             </blockquote>
-          </div>
-          <div className="mt-8 flex items-center gap-4">
-            <span className="w-14 h-14 shrink-0 rounded-full bg-ember/10 flex items-center justify-center">
-              <UserRound className="w-7 h-7 text-ember" strokeWidth={1.75} />
-            </span>
-            <span>
-              <span className="block font-display text-lg font-bold">Filip Machala</span>
-              <span className="text-sm text-muted">{t.home.founderRole}</span>
-            </span>
-          </div>
-        </Reveal>
+            <div className="mt-6">
+              <div className="font-display text-lg font-bold">Filip Machala</div>
+              <div className="text-sm text-muted">{t.home.founderRole}</div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08} className="shrink-0">
+            <div className="w-40 h-40 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-sand ring-8 ring-white shadow-[0_20px_40px_-20px_rgba(0,0,0,.35)]">
+              <Photo src="/img/zakladatel.jpg" alt="Filip Machala" sizes="208px" className="w-full h-full" fallback={placeholder} />
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );
@@ -279,7 +287,7 @@ function References() {
   const { t, path } = useI18n();
   if (references.length === 0) return null;
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-14 sm:py-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHead eyebrow={t.nav.portfolio} title={<>{t.home.refsTitle[0]}<Squiggle>{t.home.refsTitle[1]}</Squiggle></>} />
